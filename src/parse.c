@@ -1443,8 +1443,8 @@ void write_mud(struct session *ses, char *command, int flags)
 
 void check_one_line_multi(struct session *ses, char *original, char *stripped)
 {
+	struct ttre_data *ttre;
 	char *buf;
-	struct ttre_data ttre;
 
 	if (HAS_BIT(ses->config_flags, CONFIG_FLAG_CONVERTMETA))
 	{
@@ -1453,7 +1453,9 @@ void check_one_line_multi(struct session *ses, char *original, char *stripped)
 
 	buf = str_alloc_stack(0);
 
-	init_mask(&ttre, original, stripped);
+	ttre = (struct ttre_data *) calloc(1, sizeof(struct ttre_data));
+
+	init_mask(ttre, original, stripped);
 
 	if (!IS_IGNORED(LIST_ACTION) && !HAS_BIT(ses->list[LIST_ACTION]->flags, LIST_FLAG_IGNORE))
 	{
@@ -1464,12 +1466,13 @@ void check_one_line_multi(struct session *ses, char *original, char *stripped)
 	{
 		check_all_substitutions_multi(ses, ttre, original, stripped);
 	}
+	free (ttre);
 }
 
 void check_one_line(struct session *ses, char *original)
 {
+	struct ttre_data *ttre;
 	char *stripped;
-	struct ttre_data ttre;
 
 	if (IS_IGNORED(LIST_MAX) || HAS_BIT(ses->config_flags, CONFIG_FLAG_CONVERTMETA))
 	{
@@ -1484,7 +1487,9 @@ void check_one_line(struct session *ses, char *original)
 
 	strip_vt102_codes(original, stripped);
 
-	init_mask(&ttre, original, stripped);
+	ttre = (struct ttre_data *) calloc(1, sizeof(struct ttre_data));
+
+	init_mask(ttre, original, stripped);
 
 	if (!IS_IGNORED(LIST_ACTION) && !HAS_BIT(ses->list[LIST_ACTION]->flags, LIST_FLAG_IGNORE))
 	{
@@ -1518,6 +1523,8 @@ void check_one_line(struct session *ses, char *original)
 		DEL_BIT(ses->log->mode, LOG_FLAG_NEXT);
 	}
 
+	free(ttre);
+
 	pop_script_stack();
 
 	pop_call();
@@ -1529,7 +1536,7 @@ int detect_prompt(struct session *ses, char *original)
 	char raw[BUFFER_SIZE], txt[BUFFER_SIZE];
 	struct listroot *root = ses->list[LIST_PROMPT];
 	struct listnode *node;
-	struct ttre_data ttre;
+	struct ttre_data *ttre;
 
 	if (root->used == 0)
 	{
@@ -1547,7 +1554,9 @@ int detect_prompt(struct session *ses, char *original)
 
 	strip_vt102_codes(raw, txt);
 
-	init_mask(&ttre, raw, txt);
+	ttre = (struct ttre_data *) calloc(1, sizeof(struct ttre_data));
+
+	init_mask(ttre, raw, txt);
 
 	for (root->update = 0 ; root->update < root->used ; root->update++)
 	{
@@ -1555,8 +1564,12 @@ int detect_prompt(struct session *ses, char *original)
 
 		if (check_one_regex(ses, node, ttre, txt, raw, 0, REGEX_FLAG_NONE))
 		{
+			free(ttre);
+
 			return TRUE;
 		}
 	}
+	free(ttre);
+
 	return FALSE;
 }

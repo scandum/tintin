@@ -1,3 +1,9 @@
+- add a visible error message for this common mistake
+
+    #switch {"$gmcp_package"}
+    {
+        #case {Char.Vitals}
+
 - check that block exit flag works
 
 - better handling of the mintty escape key setting

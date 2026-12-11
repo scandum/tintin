@@ -34,9 +34,9 @@ DO_COMMAND(do_action)
 	}
 	else
 	{
-		if (*arg3 && (atof(arg3) < 1 || atof(arg3) >= 10))
+		if (*arg3 && (atof(arg3) < 1 || atof(arg3) > 9))
 		{
-			show_error(ses, LIST_ACTION, "#WARNING: #ACTION {%s} {..} {%s} SHOULD HAVE A PRIORITY BETWEEN 1.000 and 9.999.", arg1, arg3);
+			show_error(ses, LIST_ACTION, "#WARNING: #ACTION {%s} {..} {%s} SHOULD HAVE A PRIORITY BETWEEN 1.000 and 9.000.", arg1, arg3);
 		}
 
 		update_node_list(ses->list[LIST_ACTION], arg1, arg2, arg3, "");
@@ -55,7 +55,7 @@ DO_COMMAND(do_unaction)
 }
 
 
-void check_all_actions(struct session *ses, struct ttre_data ttre, char *original, char *stripped)
+void check_all_actions(struct session *ses, struct ttre_data *ttre, char *original, char *stripped)
 {
 	struct listroot *root = ses->list[LIST_ACTION];
 	struct listnode *node;
@@ -90,7 +90,7 @@ void check_all_actions(struct session *ses, struct ttre_data ttre, char *origina
 	}
 }
 
-void check_all_actions_multi(struct session *ses, struct ttre_data ttre, char *original, char *stripped, char *buf)
+void check_all_actions_multi(struct session *ses, struct ttre_data *ttre, char *original, char *stripped, char *buf)
 {
 	struct listroot *root = ses->list[LIST_ACTION];
 	struct listnode *node;
@@ -232,13 +232,13 @@ struct listnode *check_all_aliases(struct session *ses, char *input)
 
 	substitute(ses, input, line, SUB_VAR|SUB_FUN);
 
-	init_mask(&ttre, line, NULL);
+	init_mask(&ttre, line, line);
 
 	for (root->update = 0 ; root->update < root->used ; root->update++)
 	{
 		node = root->list[root->update];
 
-		if (check_one_regex(ses, node, ttre, line, line, PCRE2_ANCHORED, REGEX_FLAG_ARG))
+		if (check_one_regex(ses, node, &ttre, line, line, PCRE2_ANCHORED, REGEX_FLAG_ARG))
 		{
 			arglen = strlen(node->arg1);
 
@@ -629,7 +629,7 @@ DO_COMMAND(do_ungag)
 	return ses;
 }
 
-void check_all_gags(struct session *ses, struct ttre_data ttre, char *original, char *line)
+void check_all_gags(struct session *ses, struct ttre_data *ttre, char *original, char *line)
 {
 	struct listroot *root = ses->list[LIST_GAG];
 	struct listnode *node;
@@ -706,7 +706,7 @@ DO_COMMAND(do_unhighlight)
 	return ses;
 }
 
-void check_all_highlights(struct session *ses, struct ttre_data ttre, char *original, char *line)
+void check_all_highlights(struct session *ses, struct ttre_data *ttre, char *original, char *line)
 {
 	struct listroot *root = ses->list[LIST_HIGHLIGHT];
 	struct listnode *node;
@@ -768,7 +768,7 @@ void check_all_highlights(struct session *ses, struct ttre_data ttre, char *orig
 
 				show_debug(ses, LIST_HIGHLIGHT, node, COLOR_DEBUG "#DEBUG HIGHLIGHT " COLOR_BRACE "{" COLOR_STRING "%s" COLOR_BRACE "}", node->arg1);
 			}
-			while (check_one_regex(ses, node, (struct ttre_data){0}, ptl, pto, 0, REGEX_FLAG_ARG));
+			while (check_one_regex(ses, node, NULL, ptl, pto, 0, REGEX_FLAG_ARG));
 
 			if (node->shots && --node->shots == 0)
 			{
@@ -777,6 +777,8 @@ void check_all_highlights(struct session *ses, struct ttre_data ttre, char *orig
 			strcat(output, pto);
 
 			strcpy(original, output);
+
+			init_mask(ttre, original, NULL);
 		}
 	}
 	pop_call();
@@ -876,7 +878,7 @@ DO_COMMAND(do_unprompt)
 }
 
 
-int check_all_prompts(struct session *ses, struct ttre_data ttre, char *original, char *line)
+int check_all_prompts(struct session *ses, struct ttre_data *ttre, char *original, char *line)
 {
 	struct listroot *root = ses->list[LIST_PROMPT];
 	struct listnode *node;
@@ -898,6 +900,8 @@ int check_all_prompts(struct session *ses, struct ttre_data ttre, char *original
 				substitute(ses, line, original, SUB_VAR|SUB_FUN|SUB_COL|SUB_ESC);
 
 				strip_vt102_codes(original, line);
+
+				init_mask(ttre, original, line);
 			}
 
 			show_debug(ses, LIST_PROMPT, node, COLOR_DEBUG "#DEBUG PROMPT " COLOR_BRACE "{" COLOR_STRING "%s" COLOR_BRACE "}", node->arg1);
@@ -966,7 +970,7 @@ DO_COMMAND(do_unsubstitute)
 	return ses;
 }
 
-void check_all_substitutions(struct session *ses, struct ttre_data ttre, char *original, char *line)
+void check_all_substitutions(struct session *ses, struct ttre_data *ttre, char *original, char *line)
 {
 	char *match, *subst, *result, *temp, *ptl, *ptm, *pto, *ptr;
 	struct listroot *root = ses->list[LIST_SUBSTITUTE];
@@ -1040,7 +1044,7 @@ void check_all_substitutions(struct session *ses, struct ttre_data ttre, char *o
 					break;
 				}
 			}
-			while (*pto && check_one_regex(ses, node, (struct ttre_data){0}, ptl, pto, PCRE2_NOTBOL, REGEX_FLAG_ARG));
+			while (*pto && check_one_regex(ses, node, NULL, ptl, pto, PCRE2_NOTBOL, REGEX_FLAG_ARG));
 
 			if (node->shots && --node->shots == 0)
 			{
@@ -1051,13 +1055,15 @@ void check_all_substitutions(struct session *ses, struct ttre_data ttre, char *o
 			strcpy(original, result);
 
 			strip_vt102_codes(original, line);
+
+			init_mask(ttre, original, line);
 		}
 	}
 	pop_call();
 	return;
 }
 
-void check_all_substitutions_multi(struct session *ses, struct ttre_data ttre, char *original, char *line)
+void check_all_substitutions_multi(struct session *ses, struct ttre_data *ttre, char *original, char *line)
 {
 	char *match, *subst, *result, *temp, *ptl, *ptm, *pto, *ptr;
 	struct listroot *root = ses->list[LIST_SUBSTITUTE];
@@ -1131,7 +1137,7 @@ void check_all_substitutions_multi(struct session *ses, struct ttre_data ttre, c
 					break;
 				}
 			}
-			while (*pto && check_one_regex(ses, node, (struct ttre_data){0}, ptl, pto, PCRE2_NOTBOL, REGEX_FLAG_ARG));
+			while (*pto && check_one_regex(ses, node, NULL, ptl, pto, PCRE2_NOTBOL, REGEX_FLAG_ARG));
 
 			if (node->shots && --node->shots == 0)
 			{
@@ -1142,6 +1148,8 @@ void check_all_substitutions_multi(struct session *ses, struct ttre_data ttre, c
 			strcpy(original, result);
 
 			strip_vt102_codes(original, line);
+
+			init_mask(ttre, original, line);
 		}
 	}
 	pop_call();

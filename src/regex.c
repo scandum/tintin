@@ -230,22 +230,22 @@ int tintin_regex_match(struct session *ses, pcre2_code *nodepcre, char *str, cha
 
 // Used by triggers
 
-int check_one_regex(struct session *ses, struct listnode *node, struct ttre_data ttre, char *txt, char *raw, int comp_option, int flag)
+int check_one_regex(struct session *ses, struct listnode *node, struct ttre_data *ttre, char *txt, char *raw, int comp_option, int flag)
 {
 	char *exp, *str, result[BUFFER_SIZE];
 
-	if (node->mask && ttre.txt)
+	if (ttre && node->mask)
 	{
 		if (*node->arg1 == '~')
 		{
-			if (HAS_BIT(ttre.raw_mask, node->mask) != node->mask)
+			if (HAS_BIT(ttre->raw_mask, node->mask) != node->mask)
 			{
 				return 0;
 			}
 		}
 		else
 		{
-			if (HAS_BIT(ttre.txt_mask, node->mask) != node->mask)
+			if (HAS_BIT(ttre->txt_mask, node->mask) != node->mask)
 			{
 				return 0;
 			}
@@ -531,18 +531,15 @@ int tintin_match_data(struct session *ses, char *exp)
 
 void init_mask(struct ttre_data *ttre, char *raw, char *txt)
 {
-	if (txt == NULL)
-	{
-		ttre->raw      = ttre->txt      = raw;
-//		ttre->raw_len  = ttre->txt_len  = strlen(raw);
-		ttre->raw_mask = ttre->txt_mask = string_mask(raw);
-	}
-	else
+	if (raw)
 	{
 		ttre->raw      = raw;
 //		ttre->raw_len  = strlen(raw);
 		ttre->raw_mask = string_mask(raw);
+	}
 
+	if (txt)
+	{
 		ttre->txt      = txt;
 //		ttre->txt_len  = strlen(txt);
 		ttre->txt_mask = string_mask(txt);
