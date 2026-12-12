@@ -408,7 +408,6 @@ void update_sessions(void)
 
 			if (HAS_BIT(ses->flags, SES_FLAG_CONNECTED))
 			{
-
 				while (TRUE)
 				{
 					FD_SET(ses->socket, &read_fd);
@@ -430,11 +429,6 @@ void update_sessions(void)
 					{
 						if (read_buffer_mud(ses) == FALSE)
 						{
-							// on EOF process only the bytes read in this poll: the buffer of an
-							// earlier poll was already processed (its lines are cut in place).
-							// A tail still held back by the packet patch is flushed once, as a
-							// line, as the #session died message would flush it (show.c).
-
 							if (gtd->mud_output_len)
 							{
 								readmud(ses);

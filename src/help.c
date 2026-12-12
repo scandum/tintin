@@ -1815,8 +1815,11 @@ struct help_type help_table[] =
 		"\n"
 		"<278>         <128>VT100 EVENTS\n"
 		"\n"
+		"<278>         <178>VT100 CURSOR H         <278>%0 row %1 col\n"
+		"<278>         <178>VT100 ERASE SCREEN     <278>%0 option\n"
 		"<278>         <178>VT100 SCROLL REGION    <278>%0 top row %1 bot row %2 rows %3 cols %4 wrap\n"
 		"\n"
+		
 		"<278>         To see all events trigger use #info event on. Since this can get\n"
 		"<278>         rather spammy it's possible to gag event info messages.\n"
 		"\n"
@@ -4360,7 +4363,7 @@ struct help_type help_table[] =
 		"<278>         %15 as a regular expression, the next unnumbered regular expression\n"
 		"<278>         would be %16. To prevent a match from being stored use %!*, %!w, etc.\n"
 		"\n"
-		"<178>Example<278>: #regexp {bli bla blo} {bli {.*} blo} {#show &1}\n"
+		"<178>Example<278>: #regex {bli bla blo} {bli {.*} blo} {#show &1}\n"
 		"\n"
 		"<178>Comment<278>: Like an alias or function #regex has its own scope.\n"
 		,

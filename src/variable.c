@@ -52,6 +52,8 @@ DO_COMMAND(do_variable)
 	}
 	else
 	{
+		char *str = str_alloc_stack(strlen(arg));
+
 		if (!valid_variable(ses, arg1))
 		{
 			show_error(ses, LIST_VARIABLE, "#VARIABLE: INVALID VARIABLE NAME {%s}.", arg1);
@@ -59,23 +61,24 @@ DO_COMMAND(do_variable)
 			return ses;
 		}
 
-		arg = sub_arg_in_braces(ses, arg, arg2, GET_ALL, SUB_VAR|SUB_FUN);
+		arg = sub_arg_in_braces(ses, arg, str, GET_ALL, SUB_VAR|SUB_FUN);
 
-		node = set_nest_node(root, arg1, arg2);
-/*
-		while (*arg)
+		node = set_nest_node(root, arg1, str);
+
+		if (*arg)
 		{
-			arg = sub_arg_in_braces(ses, arg, str, GET_ALL, SUB_VAR|SUB_FUN);
-
-			if (*str)
+			while (*arg)
 			{
-				add_nest_node(root, arg1, str);
-			}
-		}
-*/
-//		show_nest_node(node, &str, 1);
+				arg = sub_arg_in_braces(ses, arg, str, GET_ALL, SUB_VAR|SUB_FUN);
 
-		show_message(ses, LIST_VARIABLE, "#OK: VARIABLE {%s} HAS BEEN SET TO {%s}.", arg1, arg2);
+				if (*str)
+				{
+					add_nest_node(root, arg1, str);
+				}
+			}
+			show_nest_node(node, &str, 1);
+		}
+		show_message(ses, LIST_VARIABLE, "#OK: VARIABLE {%s} HAS BEEN SET TO {%s}.", arg1, str);
 	}
 	return ses;
 }
@@ -288,7 +291,7 @@ DO_COMMAND(do_replace)
 
 		do
 		{
-			if (*gtd->cmds[0] == 0) // Set by tintin_regexp
+			if (*gtd->cmds[0] == 0) // Set by tintin_regex
 			{
 				break;
 			}

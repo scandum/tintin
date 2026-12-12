@@ -1747,11 +1747,19 @@ int bsearch_event_table(char *text)
 		top -= mid;
 	}
 
-	if (strncmp(event_table[bot].name, text, event_table[bot].len) == 0)
+	while (strncmp(event_table[bot].name, text, event_table[bot].len))
 	{
-		return bot;
-	}
+		if (bot == 0)
+		{
+			return -1;
+		}
 
-	return -1;
+		if (*event_table[bot].name < *text)
+		{
+			return -1;
+		}
+		bot--;
+	}
+	return bot;
 }
 

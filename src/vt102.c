@@ -1125,20 +1125,25 @@ int interpret_vt102_codes(struct session *ses, char *str, int real)
 			ses->cur_col = UMAX(1, ses->cur_col - 1);
 			return TRUE;
 
-		case 27:   /* ESC */
-			break;
-
-		case 11:    /* VT  */
+		case 10:    /* LF */
 			ses->cur_row = UMIN(gtd->screen->rows, ses->cur_row + 1);
-			return TRUE;
-
-		case 12:    /* FF  */
-			ses->cur_row = UMIN(gtd->screen->rows, ses->cur_row + 1);
-			return TRUE;
-
-		case  13:   /* CR  */
 			ses->cur_col = 1;
 			return TRUE;
+
+		case 11:    /* VT */
+			ses->cur_row = UMIN(gtd->screen->rows, ses->cur_row + 1);
+			return TRUE;
+
+		case 12:    /* FF */
+			ses->cur_row = UMIN(gtd->screen->rows, ses->cur_row + 1);
+			return TRUE;
+
+		case 13:    /* CR */
+			ses->cur_col = 1;
+			return TRUE;
+
+		case 27:   /* ESC */
+			break;
 
 		default:
 			return TRUE;
@@ -1400,6 +1405,8 @@ int catch_vt102_codes(struct session *ses, unsigned char *str, int cplen)
 
 						case 'H':
 						case 'f':
+							check_all_events(ses, EVENT_FLAG_VT100, 0, 2, "VT100 CURSOR H", ntos(val[0]), ntos(val[1]));
+
 							if (check_all_events(ses, EVENT_FLAG_CATCH, 0, 2, "CATCH VT100 CURSOR H", ntos(val[0]), ntos(val[1])))
 							{
 								pop_call();
@@ -1408,6 +1415,17 @@ int catch_vt102_codes(struct session *ses, unsigned char *str, int cplen)
 							goto end;
 
 						case 'J':
+							if (val[0] < 4)
+							{
+								check_all_events(ses, EVENT_FLAG_VT100, 0, 1, "VT100 ERASE SCREEN", ntos(val[0]));
+
+								if (check_all_events(ses, EVENT_FLAG_CATCH, 0, 1, "CATCH VT100 ERASE SCREEN", ntos(val[0])))
+								{
+									pop_call();
+									return len + 1;
+								}
+							}
+
 							if (val[0] == 0)
 							{
 								if (check_all_events(ses, EVENT_FLAG_CATCH, 0, 0, "CATCH VT100 ERASE SCREEN BELOW"))

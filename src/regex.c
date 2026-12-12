@@ -966,7 +966,10 @@ pcre2_code *tintin_regex_compile(struct session *ses, struct listnode *node, cha
 					{
 						if (pto[1] == DEFAULT_OPEN || is_alnum(pto[1]) || pto[0] == pto[1])
 						{
-							return NULL;
+							if (!HAS_BIT(node->flags, NODE_FLAG_CUSTOM))
+							{
+								return NULL;
+							}
 						}
 					}
 					if (pto[0] == '\\' && pto[1] == 'n')
@@ -985,7 +988,10 @@ pcre2_code *tintin_regex_compile(struct session *ses, struct listnode *node, cha
 			case '&':
 				if (node && pti[1] == DEFAULT_OPEN)
 				{
-					return NULL;
+					if (!HAS_BIT(node->flags, NODE_FLAG_CUSTOM))
+					{
+						return NULL;
+					}
 				}
 				*pto++ = *pti++;
 				break;
@@ -993,7 +999,10 @@ pcre2_code *tintin_regex_compile(struct session *ses, struct listnode *node, cha
 			case '@':
 				if (node && (pti[1] == DEFAULT_OPEN || is_alnum(pti[1])))
 				{
-					return NULL;
+					if (!HAS_BIT(node->flags, NODE_FLAG_CUSTOM))
+					{
+						return NULL;
+					}
 				}
 				*pto++ = *pti++;
 				break;
@@ -1001,7 +1010,10 @@ pcre2_code *tintin_regex_compile(struct session *ses, struct listnode *node, cha
 			case '$':
 				if (node && (pti[1] == DEFAULT_OPEN || is_alnum(pti[1])))
 				{
-					return NULL;
+					if (!HAS_BIT(node->flags, NODE_FLAG_CUSTOM))
+					{
+						return NULL;
+					}
 				}
 				for (i = 1 ; pti[i] == '$' ; i++) continue;
 
@@ -1246,7 +1258,10 @@ pcre2_code *tintin_regex_compile(struct session *ses, struct listnode *node, cha
 									{
 										if (pto[1] == DEFAULT_OPEN || is_alnum(pto[1]) || pto[0] == pto[1])
 										{
-											return NULL;
+											if (!HAS_BIT(node->flags, NODE_FLAG_CUSTOM))
+											{
+												return NULL;
+											}
 										}
 									}
 									if (pto[0] == '\\' && pto[1] == 'n')
