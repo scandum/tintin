@@ -266,6 +266,18 @@ int client_translate_telopts(struct session *ses, unsigned char *src, int cplen)
 		fwrite(cpsrc, 1, cplen, ses->log->file);
 	}
 
+	if (ses->read_len + cplen > BUFFER_SIZE - 1000)
+	{
+		tintin_printf2(ses, "\e[1;31m#ERROR: TRANSLATE_TELOPTS: READ_LEN (%d) + CPLEN (%d) EXCEED MAXIMUM SIZE (%d).", ses->read_len, cplen, BUFFER_SIZE - 1000);
+
+		gtd->mud_output_len = 0;
+
+		gtd->mud_output_buf[gtd->mud_output_len] = 0;
+
+		pop_call();
+		return 0;
+	}
+
  	if (ses->read_len + cplen >= ses->read_max)
 	{
 		ses->read_max = ses->read_len + cplen + 1000;

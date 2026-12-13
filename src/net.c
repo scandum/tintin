@@ -413,7 +413,6 @@ void readmud(struct session *ses)
 {
 	char *line, *next_line/*, *strip*/;
 	char *linebuf;
-	int len;
 	struct session *cts;
 
 	push_call("readmud(%p)", ses);
@@ -477,6 +476,10 @@ void readmud(struct session *ses)
 
 		if (next_line)
 		{
+			if (next_line - line > BUFFER_SIZE / 2 - 2)
+			{
+				next_line = &line[BUFFER_SIZE / 2 - 2];
+			}
 			*next_line++ = 0;
 		}
 		else
@@ -488,9 +491,7 @@ void readmud(struct session *ses)
 
 			if (strlen(line) > BUFFER_SIZE / 2 - 2)
 			{
-				len = BUFFER_SIZE / 2 - 2;
-
-				next_line = &line[len];
+				next_line = &line[BUFFER_SIZE / 2 - 2];
 
 				*next_line++ = 0;
 			}
