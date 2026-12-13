@@ -184,7 +184,7 @@ int check_all_events(struct session *ses, int flags, int args, int vars, char *f
 
 				if (node->val32[1] != flags)
 				{
-					tintin_printf2(ses, "\e[1;31merror: check_all_events: %s: flags: %d != %d", name, flags, node->val32[1]);
+					tintin_printf2(ses_ptr, "\e[1;31merror: check_all_events: %s: flags: %d != %d", name, flags, node->val32[1]);
 				}
 
 				if (vars > 0 && found == 0)
@@ -217,7 +217,7 @@ int check_all_events(struct session *ses, int flags, int args, int vars, char *f
 
 				if (node->shots && --node->shots == 0)
 				{
-					delete_node_list(ses, LIST_EVENT, node);
+					delete_node_list(ses_ptr, LIST_EVENT, node);
 				}
 
 				gtd->level->quiet += HAS_BIT(flags, EVENT_FLAG_UPDATE) ? 1 : 0;

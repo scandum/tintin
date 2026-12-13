@@ -551,7 +551,7 @@ void chat_printf(char *format, ...)
 	tmp = str_alloc_stack(0);
 
 	va_start(args, format);
-	vsnprintf(buf, BUFFER_SIZE / 3, format, args);
+	vsnprintf(buf, BUFFER_SIZE / 4, format, args);
 	va_end(args);
 
 	str_fix(buf);
