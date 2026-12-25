@@ -4,6 +4,8 @@
     {
         #case {Char.Vitals}
 
+- #math x {7 / -2} returns -14 instead of -3
+
 - check that block exit flag works
 
 - better handling of the mintty escape key setting

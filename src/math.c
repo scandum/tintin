@@ -14,6 +14,8 @@
 
 #include "tintin.h"
 
+#include <limits.h>
+
 #define EXP_NUMBER             0
 #define EXP_STRING             1
 #define EXP_BRACE              2
@@ -181,10 +183,17 @@ long double get_root(long double value, long double power)
 {
 	long double bot, mid, top, sum;
 
+	if (power <= 0)
+	{
+		show_debug(gtd->ses, LIST_VARIABLE, NULL, "#DEBUG MATH: ROOT DIVISION BY ZERO (%.*Lf // %.*Lf).", precision, value, precision, power);
+
+		return 0;
+	}
+
 	bot = 0;
 	top = 2;
 
-	while (pow(top, power) < value)
+	while (powl(top, power) < value && isfinite(top))
 	{
 		top *= 2;
 	}
@@ -193,7 +202,7 @@ long double get_root(long double value, long double power)
 	{
 		mid = top / 2;
 		sum = bot + mid;
-		
+
 		if (powl(sum, power) <= value)
 		{
 			bot += mid;
@@ -1081,22 +1090,30 @@ void mathexp_compute(struct session *ses, struct math_node *node)
 			break;
 
 		case EXP_OP_DIVIDE:
-			if (precision == 0 && (long long) node->next->val == 0)
+			if (precision)
 			{
-				show_debug(ses, LIST_VARIABLE, NULL, "#DEBUG MATH: INTEGER DIVISION BY ZERO.");
-				value = 0;
-			}
-			else if (node->next->val == 0)
-			{
-				show_debug(ses, LIST_VARIABLE, NULL, "#DEBUG MATH: DIVISION BY ZERO.");
-				value = 0;
-				precision = 0;
+				if (node->next->val == 0)
+				{
+					show_debug(ses, LIST_VARIABLE, NULL, "#DEBUG MATH: DIVISION BY ZERO.");
+					value = 0;
+					precision = 0;
+				}
+				else
+				{
+					value = node->prev->val / node->next->val;
+				}
 			}
 			else
 			{
-				if (precision)
+				if ((long long) node->next->val == 0)
 				{
-					value = node->prev->val / node->next->val;
+					show_debug(ses, LIST_VARIABLE, NULL, "#DEBUG MATH: INTEGER DIVISION BY ZERO.");
+					value = 0;
+				}
+				else if ((long long) node->prev->val == LLONG_MIN && (long long) node->next->val == -1)
+				{
+					show_debug(ses, LIST_VARIABLE, NULL, "#DEBUG MATH: INTEGER OVERFLOW DIVISION BY -1.");
+					value = 0;
 				}
 				else
 				{
