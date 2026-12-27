@@ -271,7 +271,7 @@ DO_ARRAY(array_collapse)
 
 DO_ARRAY(array_copy)
 {
-	struct listnode *from;
+	struct listnode *from, copy;
 
 	arg = sub_arg_in_braces(ses, arg, arg1, GET_ALL, SUB_VAR|SUB_FUN);
 
@@ -294,6 +294,12 @@ DO_ARRAY(array_copy)
 		return ses;
 	}
 
+	// one variable can be nested inside the other, so copy before changing the list
+
+	copy.root = NULL;
+
+	copy_nest_node(ses->list[LIST_VARIABLE], &copy, from);
+
 	str_cpy(&list->arg2, from->arg2);
 	str_cpy(&list->arg3, from->arg3);
 	str_cpy(&list->arg4, from->arg4);
@@ -301,11 +307,8 @@ DO_ARRAY(array_copy)
 	if (list->root)
 	{
 		free_list(list->root);
-
-		list->root = NULL;
 	}
-
-	copy_nest_node(ses->list[LIST_VARIABLE], list, from);
+	list->root = copy.root;
 
 	return ses;
 }
