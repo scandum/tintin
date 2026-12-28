@@ -266,9 +266,9 @@ int client_translate_telopts(struct session *ses, unsigned char *src, int cplen)
 		fwrite(cpsrc, 1, cplen, ses->log->file);
 	}
 
-	if (ses->read_len + cplen > BUFFER_SIZE - 1000)
+	if (ses->read_len + cplen > BUFFER_SIZE * 4)
 	{
-		tintin_printf2(ses, "\e[1;31m#ERROR: TRANSLATE_TELOPTS: READ_LEN (%d) + CPLEN (%d) EXCEED MAXIMUM SIZE (%d).", ses->read_len, cplen, BUFFER_SIZE - 1000);
+		tintin_printf2(ses, "\e[1;31m#ERROR: TRANSLATE_TELOPTS: READ_LEN (%d) + CPLEN (%d) EXCEED MAXIMUM SIZE (%d).", ses->read_len, cplen, BUFFER_SIZE * 4);
 
 		gtd->mud_output_len = 0;
 
@@ -578,6 +578,15 @@ int client_translate_telopts(struct session *ses, unsigned char *src, int cplen)
 	}
 
 	gtd->mud_output_buf[gtd->mud_output_len] = 0;
+
+	if (gtd->mud_output_len > BUFFER_SIZE - 5000)
+	{
+		tintin_printf2(ses, "\e[1;31m#ERROR: TRANSLATE_TELOPTS: OUTPUT (%d) EXCEED MAXIMUM SIZE (%d).", gtd->mud_output_len, BUFFER_SIZE - 5000);
+
+		gtd->mud_output_len = BUFFER_SIZE - 5000;
+
+		gtd->mud_output_buf[gtd->mud_output_len] = 0;
+	}
 
 	pop_call();
 	return 0;
@@ -1403,11 +1412,11 @@ int client_recv_sb_charset(struct session *ses, int cplen, unsigned char *src)
 		i = 4;
 	}
 
-	while (i < cplen && src[i] != SE)
+	while (i < cplen && src[i] != SE && i < BUFFER_SIZE / 8)
 	{
 		pto = buf;
 
-		while (i < cplen && src[i] != IAC)
+		while (i < cplen && src[i] != IAC && i < BUFFER_SIZE / 8)
 		{
 			if (request && src[i] == src[4])
 			{
@@ -1572,7 +1581,7 @@ int client_recv_sb_new_environ(struct session *ses, int cplen, unsigned char *sr
 		goto shortcut;
 	}
 
-	while (i < cplen && src[i] != IAC)
+	while (i < cplen && src[i] != IAC && i < BUFFER_SIZE / 8)
 	{
 		switch (src[i])
 		{
@@ -1600,7 +1609,7 @@ int client_recv_sb_new_environ(struct session *ses, int cplen, unsigned char *sr
 
 				pto = buf;
 
-				while (i < cplen && src[i] >= 4 && src[i] != IAC)
+				while (i < cplen && src[i] >= 4 && src[i] != IAC && i < BUFFER_SIZE / 8)
 				{
 					*pto++ = src[i++];
 				}
@@ -1702,7 +1711,7 @@ int client_recv_sb_zmp(struct session *ses, int cplen, unsigned char *src)
 
 	i = 3;
 
-	while (i < cplen && src[i] != SE)
+	while (i < cplen && src[i] != SE && i < BUFFER_SIZE / 8)
 	{
 		switch (src[i])
 		{
@@ -1713,7 +1722,7 @@ int client_recv_sb_zmp(struct session *ses, int cplen, unsigned char *src)
 			default:
 				pto = buf;
 
-				while (i < cplen && src[i])
+				while (i < cplen && src[i] && i < BUFFER_SIZE / 8)
 				{
 					*pto++ = src[i++];
 				}
@@ -1861,7 +1870,7 @@ int client_recv_sb_gmcp(struct session *ses, int cplen, unsigned char *src)
 				}
 				type = 1;
 
-				while (i < cplen && src[i] != IAC && type == 1)
+				while (i < cplen && src[i] != IAC && type == 1 && pto - ptv < BUFFER_SIZE - 5000)
 				{
 					switch (src[i])
 					{
@@ -1934,7 +1943,7 @@ int client_recv_sb_gmcp(struct session *ses, int cplen, unsigned char *src)
 
 				type = 1;
 
-				while (i < cplen && src[i] != IAC && type == 1)
+				while (i < cplen && src[i] != IAC && type == 1 && pto - ptv < BUFFER_SIZE - 5000)
 				{
 					switch (src[i])
 					{
