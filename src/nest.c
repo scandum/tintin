@@ -1263,9 +1263,21 @@ struct listnode *add_nest_node(struct listroot *root, char *var, char *val)
 
 	if (*space_out(val) == DEFAULT_OPEN)
 	{
-		update_nest_node(update_nest_root(root, key), val);
+/*
+		root = update_nest_root(root, key);
+
+		update_nest_node(root, val);
 
 		node = search_node_list(root, key);
+*/
+
+// Needs to be streamlined a bit
+
+		update_nest_root(root, key);
+
+		node = search_node_list(root, key);
+
+		update_nest_node(node->root, val);
 	}
 	else if (node)
 	{
