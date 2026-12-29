@@ -1070,6 +1070,11 @@ pcre2_code *tintin_regex_compile(struct session *ses, struct listnode *node, cha
 						pto += sprintf(pto, "%s", *pti == 0 ? "([^\\0]*)" : "([^\\0]*?)");
 						break;
 
+					case 'A':
+						pti += 2;
+						pto += sprintf(pto, "%s", *pti == 0 ? "(\\n*)" : "(\\n*?)");
+						break;
+
 					case 'c':
 						if (node)
 						{
@@ -1180,6 +1185,11 @@ pcre2_code *tintin_regex_compile(struct session *ses, struct listnode *node, cha
 								pto += sprintf(pto, "%s", *pti == 0 ? "[^\\0]*" : "[^\\0]*?");
 								break;
 
+							case 'A':
+								pti += 3;
+								pto += sprintf(pto, "%s", *pti == 0 ? "\\n*" : "\\n*?");
+								break;
+
 							case 'c':
 								if (node)
 								{
@@ -1201,7 +1211,7 @@ pcre2_code *tintin_regex_compile(struct session *ses, struct listnode *node, cha
 
 							case 'p':
 								pti += 3;
-								pto += sprintf(pto, "%s", *pti == 0 ? "[\\x21-\\x7E]*" : "[\\x21-\\x7E]?*");
+								pto += sprintf(pto, "%s", *pti == 0 ? "[\\x20-\\xfe]*" : "[\\x20-\\xfe]*?");
 								break;
 
 							case 'P':
@@ -1217,6 +1227,16 @@ pcre2_code *tintin_regex_compile(struct session *ses, struct listnode *node, cha
 							case 'S':
 								pti += 3;
 								pto += sprintf(pto, "%s", *pti == 0 ? "\\S*" : "\\S*?");
+								break;
+
+							case 'u':
+								pti += 3;
+								pto += sprintf(pto, "%s", *pti == 0 ? "(?:[\\x00-\\x7F]|[\\xC0-\\xF4][\\x80-\\xC0]{1,3})*" : "(?:[\\x00-\\x7F]|[\\xC0-\\xF4][\\x80-\\xC0]{1,3})*?");
+								break;
+
+							case 'U':
+								pti += 3;
+								pto += sprintf(pto, "%s", *pti == 0 ? "[\\xF5-\\xFF]*" : "[\\xF5-\\xFF]*?");
 								break;
 
 							case 'w':
