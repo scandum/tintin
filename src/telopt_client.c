@@ -983,7 +983,7 @@ int client_recv_will_mssp(struct session *ses, int cplen, unsigned char *cpsrc)
 
 int client_recv_sb_mssp(struct session *ses, int cplen, unsigned char *src)
 {
-	char var[BUFFER_SIZE], val[BUFFER_SIZE];
+	char buf[BUFFER_SIZE], var[BUFFER_SIZE], val[BUFFER_SIZE];
 	char *pto;
 	int i;
 
@@ -1000,24 +1000,28 @@ int client_recv_sb_mssp(struct session *ses, int cplen, unsigned char *src)
 		{
 			case MSSP_VAR:
 				i++;
-				pto = var;
+				pto = buf;
 
-				while (i < cplen && src[i] >= 3 && src[i] != IAC)
+				while (i < cplen && src[i] >= 3 && src[i] != IAC && pto - buf < BUFFER_SIZE / 16)
 				{
 					*pto++ = src[i++];
 				}
 				*pto = 0;
+
+				substitute(ses, buf, var, SUB_SEC);
 				break;
 
 			case MSSP_VAL:
 				i++;
-				pto = val;
+				pto = buf;
 
-				while (i < cplen && src[i] >= 3 && src[i] != IAC)
+				while (i < cplen && src[i] >= 3 && src[i] != IAC && pto - buf < BUFFER_SIZE / 8)
 				{
 					*pto++ = src[i++];
 				}
 				*pto = 0;
+
+				substitute(ses, buf, val, SUB_SEC);
 
 				client_telopt_debug(ses, "RCVD IAC SB MSSP VAR %-20s VAL %s", var, val);
 
@@ -1416,7 +1420,7 @@ int client_recv_sb_charset(struct session *ses, int cplen, unsigned char *src)
 	{
 		pto = buf;
 
-		while (i < cplen && src[i] != IAC && i < BUFFER_SIZE / 8)
+		while (i < cplen && src[i] != IAC && i < BUFFER_SIZE / 16)
 		{
 			if (request && src[i] == src[4])
 			{
@@ -1581,7 +1585,7 @@ int client_recv_sb_new_environ(struct session *ses, int cplen, unsigned char *sr
 		goto shortcut;
 	}
 
-	while (i < cplen && src[i] != IAC && i < BUFFER_SIZE / 8)
+	while (i < cplen && src[i] != IAC && i < BUFFER_SIZE / 16)
 	{
 		switch (src[i])
 		{
@@ -1609,7 +1613,7 @@ int client_recv_sb_new_environ(struct session *ses, int cplen, unsigned char *sr
 
 				pto = buf;
 
-				while (i < cplen && src[i] >= 4 && src[i] != IAC && i < BUFFER_SIZE / 8)
+				while (i < cplen && src[i] >= 4 && src[i] != IAC && i < BUFFER_SIZE / 16)
 				{
 					*pto++ = src[i++];
 				}
@@ -1668,7 +1672,7 @@ int client_recv_sb_new_environ(struct session *ses, int cplen, unsigned char *sr
 				i++;
 				pto = buf;
 
-				while (i < cplen && src[i] >= 4 && src[i] != IAC)
+				while (i < cplen && src[i] >= 4 && src[i] != IAC && i < BUFFER_SIZE / 16)
 				{
 					*pto++ = src[i++];
 				}
@@ -1684,7 +1688,11 @@ int client_recv_sb_new_environ(struct session *ses, int cplen, unsigned char *sr
 
 			default:
 				client_telopt_debug(ses, "RCVD IAC SB NEW-ENVIRON %s (ERROR) %03d %c", sub1, src[i], src[i]);
-				i++;
+
+				while (i < cplen && src[i] != IAC)
+				{
+					i++;
+				}
 				break;
 		}
 	}
@@ -1722,11 +1730,12 @@ int client_recv_sb_zmp(struct session *ses, int cplen, unsigned char *src)
 			default:
 				pto = buf;
 
-				while (i < cplen && src[i] && i < BUFFER_SIZE / 8)
+				while (i < cplen && src[i] && i < BUFFER_SIZE / 16)
 				{
 					*pto++ = src[i++];
 				}
-				*pto = src[i++];
+				*pto = 0;
+				i++;
 
 				substitute(ses, buf, x ? val : var, SUB_SEC);
 
