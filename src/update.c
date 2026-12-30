@@ -1308,14 +1308,14 @@ void show_cpu(struct session *ses)
 
 	tintin_printf2(ses, "Section                           Time (usec)    Freq (msec)  %%Prog         %%CPU");
 
-	tintin_printf2(ses, "");
+	tintin_puts2(ses, "");
 
 	for (timer = 0 ; timer < TIMER_CPU ; timer++)
 	{
 		total_cpu += display_timer(ses, timer);
 	}
 
-	tintin_printf2(ses, "");
+	tintin_puts2(ses, "");
 
 	tintin_printf2(ses, "Unknown CPU Usage:             %7.3f percent", (gtd->total_io_exec - total_cpu) * 100.0 / (gtd->total_io_delay + gtd->total_io_exec));
 	tintin_printf2(ses, "Average CPU Usage:             %7.3f percent", (gtd->total_io_exec)             * 100.0 / (gtd->total_io_delay + gtd->total_io_exec));

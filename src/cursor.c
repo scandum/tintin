@@ -2476,31 +2476,31 @@ DO_CURSOR(cursor_info)
 	tintin_printf2(ses, "inputline_cur_str_len():        %10d", inputline_cur_str_len());
 	tintin_printf2(ses, "inputline_rows():               %10d", inputline_rows(gtd->ses));
 
-	tintin_printf2(ses, "");
+	tintin_puts2(ses, "");
 
 	tintin_printf2(ses, "inputline_max_row():            %10d", inputline_max_row());
 	tintin_printf2(ses, "inputline_cur_row():            %10d", inputline_cur_row());
 	tintin_printf2(ses, "inputline_cur_col():            %10d", inputline_cur_col());
 	tintin_printf2(ses, "inputline_cur_hid():            %10d", gtd->ses->input->str_hid);
 
-	tintin_printf2(ses, "");
+	tintin_puts2(ses, "");
 
 	tintin_printf2(ses, "input->raw_len:                 %10d", gtd->ses->input->raw_len);
 	tintin_printf2(ses, "input->str_len:                 %10d", gtd->ses->input->str_len);
 	tintin_printf2(ses, "input->raw_pos:                 %10d", gtd->ses->input->raw_pos);
 	tintin_printf2(ses, "input->str_pos:                 %10d", gtd->ses->input->str_pos);
 
-	tintin_printf2(ses, "");
+	tintin_puts2(ses, "");
 
 	tintin_printf2(ses, "input->line_name:               %s", gtd->ses->input->line_name);
-	tintin_printf2(ses, "");
+	tintin_puts2(ses, "");
 
 	tintin_printf2(ses, "input->sav_top_row:             %10d", gtd->ses->input->sav_top_row);
 	tintin_printf2(ses, "input->sav_top_col:             %10d", gtd->ses->input->sav_top_col);
 	tintin_printf2(ses, "input->sav_bot_row:             %10d", gtd->ses->input->sav_bot_row);
 	tintin_printf2(ses, "input->sav_bot_col:             %10d", gtd->ses->input->sav_bot_col);
 
-	tintin_printf2(ses, "");
+	tintin_puts2(ses, "");
 
 	tintin_printf2(ses, "input->top_row:                 %10d", gtd->ses->input->top_row);
 	tintin_printf2(ses, "input->top_col:                 %10d", gtd->ses->input->top_col);

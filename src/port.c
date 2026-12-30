@@ -957,7 +957,7 @@ DO_PORT(port_who)
 
 	for (buddy = ses->port->next ; buddy ; buddy = buddy->next)
 	{
-		tintin_printf(ses, " %03d %+15s  %s%s%s%s%s  %+20s  %+5u",
+		tintin_printf(ses, " %03d %15s  %s%s%s%s%s  %20s  %5u",
 			cnt++,
 			buddy->name,
 			HAS_BIT(buddy->flags, PORT_FLAG_PRIVATE)   ? "P" : " ",

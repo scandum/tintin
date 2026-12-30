@@ -258,8 +258,6 @@ DO_COMMAND(do_zap)
 		sesptr = ses;
 	}
 
-	tintin_printf(sesptr, "");
-
 	tintin_printf(sesptr, "#ZZZZZZZAAAAAAAAPPPP!!!!!!!!! LET'S GET OUTTA HERE!!!!!!!!");
 
 	if (sesptr == gts)
@@ -609,7 +607,7 @@ struct session *connect_session(struct session *ses)
 			{
 				to.tv_sec = 2;
 
-				tintin_printf(ses, "#SESSION '%s' FAILED TO CONNECT. RETRYING FOR %d SECONDS.", ses->name, (ses->connect_retry - gtd->utime) / 1000000);
+				tintin_printf(ses, "#SESSION '%s' FAILED TO CONNECT. RETRYING FOR %llu SECONDS.", ses->name, (ses->connect_retry - gtd->utime) / 1000000);
 			}
 
 			goto reconnect;

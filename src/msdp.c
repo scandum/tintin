@@ -114,7 +114,7 @@ int msdp_find(char *var)
 		}
 		val = bot + (top - bot) / 2;
 	}
-        tintin_printf2(NULL, "msdp_find: %s (-1)", var, val);
+        tintin_printf2(NULL, "msdp_find: %s (-1)", var);
 	return -1;
 }
 

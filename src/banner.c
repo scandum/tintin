@@ -102,23 +102,6 @@ void banner_init(struct session *ses, char *arg1)
 	banner_expires(ses, "RetroMUD", "2032", arg1);
 
 
-	banner_create(ses, "New Worlds Ateraan", arg1);
-
-	banner_desc(ses, "New Worlds Ateraan",
-		"Ateraan is a world of Intensive Roleplaying offering many unique and powerful\n"
-		"guilds, races, politics, religion, justice, economy, and a storyline that is\n"
-		"dominantly player controlled and based on a novel. The game is based on a\n"
-		"Kingdom with knights, merchants, mages, and thieves, and a fierce southern\n"
-		"state that has warriors, shaman, slaves, and servants. Ships rule the seas and\n"
-		"caravans travel the lands. With 100's of players and features like invasions,\n"
-		"ship creation, house building, clans, theaters, leatherball fields, and massive\n"
-		"events, the game is incredibly robust and diverse.", arg1);
-
-	banner_website(ses, "New Worlds Ateraan", "http://www.ateraan.com", arg1);
-	banner_address(ses, "New Worlds Ateraan", "nwa ateraan.com 4002", arg1);
-	banner_expires(ses, "New Worlds Ateraan", "2030", arg1);
-
-
 	banner_create(ses, "Northern Crossroads", arg1);
 
 	banner_desc(ses, "Northern Crossroads",
@@ -134,7 +117,7 @@ void banner_init(struct session *ses, char *arg1)
 
 	banner_website(ses, "Northern Crossroads", "https://www.ncmud.org", arg1);
 	banner_address(ses, "Northern Crossroads", "NC ncmud.org 9000", arg1);
-	banner_expires(ses, "Northern Crossroads", "2031", arg1);
+	banner_expires(ses, "Northern Crossroads", "2032", arg1);
 
 
 	banner_create(ses, "Kallisti MUD", arg1);
@@ -152,7 +135,7 @@ void banner_init(struct session *ses, char *arg1)
 
 	banner_website(ses, "Kallisti MUD", "https://www.KallistiMUD.com", arg1);
 	banner_address(ses, "Kallisti MUD", "LoK kallistimud.com 4000", arg1);
-	banner_expires(ses, "Kallisti MUD", "2031", arg1);
+	banner_expires(ses, "Kallisti MUD", "2032", arg1);
 	banner_flag(ses, "Kallisti MUD", BANNER_FLAG_DUPLICATE);
 
 
@@ -171,7 +154,7 @@ void banner_init(struct session *ses, char *arg1)
 
 	banner_website(ses, "Legends of Kallisti", "https://legendsofkallisti.com", arg1);
 	banner_address(ses, "Legends of Kallisti", "LoK legendsofkallisti.com 4000", arg1);
-	banner_expires(ses, "Legends of Kallisti", "2031", arg1);
+	banner_expires(ses, "Legends of Kallisti", "2032", arg1);
 
 
 	banner_create(ses, "Carrion Fields", arg1);
@@ -189,9 +172,43 @@ void banner_init(struct session *ses, char *arg1)
 
 	banner_website(ses, "Carrion Fields", "http://carrionfields.net", arg1);
 	banner_address(ses, "Carrion Fields", "cf carrionfields.net 4449", arg1);
-	banner_expires(ses, "Carrion Fields", "2031", arg1);
+	banner_expires(ses, "Carrion Fields", "2032", arg1);
+
+
+	banner_create(ses, "NukeFire", arg1);
+
+	banner_desc(ses, "NukeFire",
+		"NukeFire is a vast and evolving post-apocalyptic hack-and-slash MUD rooted in\n"
+		"the spirit of the original Thunderdome MUD, reborn with modern systems, deeper\n"
+		"lore, and a thriving community.\n"
+		"\n"
+		"Explore a post-nuclear collision of science-fiction, fantasy, horror, and pop\n"
+		"culture.  Expect dark magic, salvaged artillery, martial arts, mutations,\n"
+		"cybernetics, tattoos, and raw anarchy.  Dive into an addictive, endless grind\n"
+		"where the numbers always go up.  Welcome to the Wasteland.", arg1);
+
+	banner_website(ses, "NukeFire", "https://tdome.nukefire.org", arg1);
+	banner_address(ses, "NukeFire", "nf tdome.nukefire.org 4000", arg1);
+	banner_expires(ses, "NukeFire", "2036", arg1);
 
 /*
+	banner_create(ses, "New Worlds Ateraan", arg1);
+
+	banner_desc(ses, "New Worlds Ateraan",
+		"Ateraan is a world of Intensive Roleplaying offering many unique and powerful\n"
+		"guilds, races, politics, religion, justice, economy, and a storyline that is\n"
+		"dominantly player controlled and based on a novel. The game is based on a\n"
+		"Kingdom with knights, merchants, mages, and thieves, and a fierce southern\n"
+		"state that has warriors, shaman, slaves, and servants. Ships rule the seas and\n"
+		"caravans travel the lands. With 100's of players and features like invasions,\n"
+		"ship creation, house building, clans, theaters, leatherball fields, and massive\n"
+		"events, the game is incredibly robust and diverse.", arg1);
+
+	banner_website(ses, "New Worlds Ateraan", "http://www.ateraan.com", arg1);
+	banner_address(ses, "New Worlds Ateraan", "nwa ateraan.com 4002", arg1);
+	banner_expires(ses, "New Worlds Ateraan", "2030", arg1);
+
+
 	banner_create(ses, "Untold Dawn", arg1);
 
 	banner_desc(ses, "Untold Dawn",
@@ -375,7 +392,7 @@ void banner_random(struct session *ses)
 
 	if (node)
 	{
-		tintin_printf2(ses, "");
+		tintin_puts2(ses, "");
 
 		if (get_scroll_cols(ses) < 80 || HAS_BIT(ses->config_flags, CONFIG_FLAG_SCREENREADER))
 		{
@@ -387,7 +404,7 @@ void banner_random(struct session *ses)
 //			command(ses, do_draw, "scroll scaled calign tile 1 1 1 80 {<138>%s <178>- <138>\e]8;;%s\a\e[58:5:2;4m%s\e[59;24m\e]8;;\a}", node->arg1, node->arg3, node->arg3);
 			command(ses, do_draw, "scroll scaled calign tile 1 1 1 80 {<138>%s <178>- <138>\e]8;;%s\a\e[04m%s\e[24m\e]8;;\a}", node->arg1, node->arg3, node->arg3);
 		}
-		tintin_printf2(ses, "");
+		tintin_puts2(ses, "");
 
 		if (get_scroll_cols(ses) < 80 || HAS_BIT(ses->config_flags, CONFIG_FLAG_SCREENREADER))
 		{
@@ -398,11 +415,11 @@ void banner_random(struct session *ses)
 			command(ses, do_draw, "scroll scaled tile 1 1 1 80 {<278>%s}", node->arg2);
 		}
 
-		tintin_printf2(ses, "");
+		tintin_puts2(ses, "");
 
 		command(ses, do_draw, "scroll scaled tile 1 1 1 80 <178>To connect to %s enter: #session %s", node->arg1, node->arg4);
 
-		tintin_printf2(ses, "");
+		tintin_puts2(ses, "");
 	}
 //	tintin_printf2(ses, "#NO SESSION ACTIVE. USE: %csession {name} {host} {port} TO START ONE.", gtd->tintin_char);
 }

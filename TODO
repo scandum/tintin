@@ -6,6 +6,8 @@
 
 - #math x {7 / -2} returns -14 instead of -3
 
+- #list tabulate leaves duplicates
+
 - check that block exit flag works
 
 - better handling of the mintty escape key setting

@@ -544,7 +544,7 @@ void tintin_printf(struct session *ses, char *format, ...)
 	return;
 }
 
-void tintin_printf2(struct session *ses, char *format, ...)
+void tintin_printf2(struct session *ses, char *format, ...) 
 {
 	char *buffer;
 	va_list args;

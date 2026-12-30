@@ -5553,7 +5553,7 @@ DO_MAP(map_debug)
 
 			for (link = ses->map->undo_head ; link ; link = link->next)
 			{
-				tintin_printf2(ses, "%05s %05s %s", link->str1, link->str2, link->str3);
+				tintin_printf2(ses, "%5s %5s %s", link->str1, link->str2, link->str3);
 			}
 		}
 	}
@@ -6368,7 +6368,7 @@ DO_MAP(map_get)
 		tintin_printf2(ses, "  worldsize: %d", ses->map->size);
 		tintin_printf2(ses, "  direction: %d", ses->map->dir);
 		tintin_printf2(ses, "    pathdir: %s", dir_to_exit(ses, ses->map->dir));
-		tintin_printf2(ses, "");
+		tintin_puts2(ses, "");
 		tintin_printf2(ses, "   roomvnum: %d", room->vnum);
 		tintin_printf2(ses, "   roomarea: %s", room->area);
 		tintin_printf2(ses, "  roomcolor: %s", room->color);
@@ -6612,97 +6612,97 @@ DO_MAP(map_info)
 		return;
 	}
 
-	tintin_printf2(ses, " %+16s %-7d %+16s %-7d %+16s %-7d", "Total rooms:", cnt, "Total exits:", exits, "World size:", ses->map->size);
-	tintin_printf2(ses, " %+16s %-7d %+16s %-7d %+16s %-7d",  "Direction:", ses->map->dir, "Last room:", ses->map->last_room, "Undo size:", ses->map->undo_size);
-	tintin_printf2(ses, "");
+	tintin_printf2(ses, " %16s %-7d %16s %-7d %16s %-7d", "Total rooms:", cnt, "Total exits:", exits, "World size:", ses->map->size);
+	tintin_printf2(ses, " %16s %-7d %16s %-7d %16s %-7d",  "Direction:", ses->map->dir, "Last room:", ses->map->last_room, "Undo size:", ses->map->undo_size);
+	tintin_puts2(ses, "");
 
 	strcpy(arg1, "");
-	cat_sprintf(arg1, " %+16s %-7s", "AsciiGraphics:", HAS_BIT(ses->map->flags, MAP_FLAG_ASCIIGRAPHICS) ? "on" : "off");
-	cat_sprintf(arg1, " %+16s %-7s", "AsciiLength:",   HAS_BIT(ses->map->flags, MAP_FLAG_ASCIILENGTH) ? "on" : "off");
-	cat_sprintf(arg1, " %+16s %-7s", "AsciiVnums:", HAS_BIT(ses->map->flags, MAP_FLAG_ASCIIVNUMS) ? "on" : "off");
+	cat_sprintf(arg1, " %16s %-7s", "AsciiGraphics:", HAS_BIT(ses->map->flags, MAP_FLAG_ASCIIGRAPHICS) ? "on" : "off");
+	cat_sprintf(arg1, " %16s %-7s", "AsciiLength:",   HAS_BIT(ses->map->flags, MAP_FLAG_ASCIILENGTH) ? "on" : "off");
+	cat_sprintf(arg1, " %16s %-7s", "AsciiVnums:", HAS_BIT(ses->map->flags, MAP_FLAG_ASCIIVNUMS) ? "on" : "off");
 	tintin_puts2(ses, arg1);
 
 	strcpy(arg1, "");
-	cat_sprintf(arg1, " %+16s %-7s", "AutoLink:",   HAS_BIT(ses->map->flags, MAP_FLAG_AUTOLINK) ? "on" : "off");
-	cat_sprintf(arg1, " %+16s %-7s", "BlockGraphics:", HAS_BIT(ses->map->flags, MAP_FLAG_BLOCKGRAPHICS) ? "on" : "off");
-	cat_sprintf(arg1, " %+16s %-7s", "Direction:", HAS_BIT(ses->map->flags, MAP_FLAG_DIRECTION) ? "on" : "off");
+	cat_sprintf(arg1, " %16s %-7s", "AutoLink:",   HAS_BIT(ses->map->flags, MAP_FLAG_AUTOLINK) ? "on" : "off");
+	cat_sprintf(arg1, " %16s %-7s", "BlockGraphics:", HAS_BIT(ses->map->flags, MAP_FLAG_BLOCKGRAPHICS) ? "on" : "off");
+	cat_sprintf(arg1, " %16s %-7s", "Direction:", HAS_BIT(ses->map->flags, MAP_FLAG_DIRECTION) ? "on" : "off");
 	tintin_puts2(ses, arg1);
 
 	strcpy(arg1, "");
-	cat_sprintf(arg1, " %+16s %-7s", "MudFont:", HAS_BIT(ses->map->flags, MAP_FLAG_MUDFONT) ? "on" : "off");
-	cat_sprintf(arg1, " %+16s %-7s", "Nofollow:", HAS_BIT(ses->map->flags, MAP_FLAG_NOFOLLOW) ? "on" : "off");
-	cat_sprintf(arg1, " %+16s %-7s", "Static:", HAS_BIT(ses->map->flags, MAP_FLAG_STATIC) ? "on" : "off");
+	cat_sprintf(arg1, " %16s %-7s", "MudFont:", HAS_BIT(ses->map->flags, MAP_FLAG_MUDFONT) ? "on" : "off");
+	cat_sprintf(arg1, " %16s %-7s", "Nofollow:", HAS_BIT(ses->map->flags, MAP_FLAG_NOFOLLOW) ? "on" : "off");
+	cat_sprintf(arg1, " %16s %-7s", "Static:", HAS_BIT(ses->map->flags, MAP_FLAG_STATIC) ? "on" : "off");
 	tintin_puts2(ses, arg1);
 
 	strcpy(arg1, "");
-	cat_sprintf(arg1, " %+16s %-7s", "SymbolGraphics:", HAS_BIT(ses->map->flags, MAP_FLAG_SYMBOLGRAPHICS) ? "on" : "off");
-	cat_sprintf(arg1, " %+16s %-7s", "UnicodeGraphics:", HAS_BIT(ses->map->flags, MAP_FLAG_UNICODEGRAPHICS) ? "on" : "off");
-	cat_sprintf(arg1, " %+16s %-7s", "Vtmap:", HAS_BIT(ses->map->flags, MAP_FLAG_VTMAP) ? "on" : "off");
+	cat_sprintf(arg1, " %16s %-7s", "SymbolGraphics:", HAS_BIT(ses->map->flags, MAP_FLAG_SYMBOLGRAPHICS) ? "on" : "off");
+	cat_sprintf(arg1, " %16s %-7s", "UnicodeGraphics:", HAS_BIT(ses->map->flags, MAP_FLAG_UNICODEGRAPHICS) ? "on" : "off");
+	cat_sprintf(arg1, " %16s %-7s", "Vtmap:", HAS_BIT(ses->map->flags, MAP_FLAG_VTMAP) ? "on" : "off");
 	tintin_puts2(ses, arg1);
 
 /*
 	strcpy(arg1, "");
-	cat_sprintf(arg1, " %+16s %-7s",
-	cat_sprintf(arg1, " %+16s %-7s",
-	cat_sprintf(arg1, " %+16s %-7s",
+	cat_sprintf(arg1, " %16s %-7s",
+	cat_sprintf(arg1, " %16s %-7s",
+	cat_sprintf(arg1, " %16s %-7s",
 	tintin_puts2(ses, arg1);
 */
 
-	tintin_printf2(ses, "");
+	tintin_puts2(ses, "");
 
-	tintin_printf2(ses, " %+16s %4d %4d %4d",     "Map Center:", ses->map->center_x, ses->map->center_y, ses->map->center_z);
-	tintin_printf2(ses, " %+16s %4d %4d %4d %4d", "Map Offset:", ses->map->sav_top_row, ses->map->sav_top_col, ses->map->sav_bot_row, ses->map->sav_bot_col);
-	tintin_printf2(ses, " %+16s %4d %4d %4d %4d", "Current Offset:", ses->map->top_row, ses->map->top_col, ses->map->bot_row, ses->map->bot_col);
+	tintin_printf2(ses, " %16s %4d %4d %4d",     "Map Center:", ses->map->center_x, ses->map->center_y, ses->map->center_z);
+	tintin_printf2(ses, " %16s %4d %4d %4d %4d", "Map Offset:", ses->map->sav_top_row, ses->map->sav_top_col, ses->map->sav_bot_row, ses->map->sav_bot_col);
+	tintin_printf2(ses, " %16s %4d %4d %4d %4d", "Current Offset:", ses->map->top_row, ses->map->top_col, ses->map->bot_row, ses->map->bot_col);
 
 	if (ses->map->in_room == 0)
 	{
 		return;
 	}
 
-	tintin_printf2(ses, "");
+	tintin_puts2(ses, "");
 
-	tintin_printf2(ses, "%+16s %s", "Room area:",    in_room->area);
-	tintin_printf2(ses, "%+16s %s", "Room color:",   str_convert_meta(in_room->color, TRUE));
-	tintin_printf2(ses, "%+16s %s", "Room data:",    in_room->data);
-	tintin_printf2(ses, "%+16s %s", "Room desc:",    in_room->desc);
-	tintin_printf2(ses, "%+16s %s", "Room id:",      in_room->id);
-	tintin_printf2(ses, "%+16s %s", "Room name:",    in_room->name);
-	tintin_printf2(ses, "%+16s %s", "Room note:",    in_room->note);
-	tintin_printf2(ses, "%+16s %s", "Room symbol:",  in_room->symbol);
-	tintin_printf2(ses, "%+16s %s (%d)", "Room terrain:", in_room->terrain, in_room->terrain_index);
-	tintin_printf2(ses, "");
-	tintin_printf2(ses, " %+12s %-6d %+12s %-6.3f %+12s %-6d", "Room vnum:", ses->map->in_room, "Room weight:", in_room->weight, "Room flags:", in_room->flags);
+	tintin_printf2(ses, "%16s %s", "Room area:",    in_room->area);
+	tintin_printf2(ses, "%16s %s", "Room color:",   str_convert_meta(in_room->color, TRUE));
+	tintin_printf2(ses, "%16s %s", "Room data:",    in_room->data);
+	tintin_printf2(ses, "%16s %s", "Room desc:",    in_room->desc);
+	tintin_printf2(ses, "%16s %s", "Room id:",      in_room->id);
+	tintin_printf2(ses, "%16s %s", "Room name:",    in_room->name);
+	tintin_printf2(ses, "%16s %s", "Room note:",    in_room->note);
+	tintin_printf2(ses, "%16s %s", "Room symbol:",  in_room->symbol);
+	tintin_printf2(ses, "%16s %s (%d)", "Room terrain:", in_room->terrain, in_room->terrain_index);
+	tintin_puts2(ses, "");
+	tintin_printf2(ses, " %12s %-6d %12s %-6.3f %12s %-6d", "Room vnum:", ses->map->in_room, "Room weight:", in_room->weight, "Room flags:", in_room->flags);
 
-	tintin_printf2(ses, "");
+	tintin_puts2(ses, "");
 
 	strcpy(arg1, "");
-	cat_sprintf(arg1, " %+12s %-6s",    "Avoid:", HAS_BIT(in_room->flags, ROOM_FLAG_AVOID)    ? "on" : "off");
-	cat_sprintf(arg1, " %+12s %-6s",    "Block:", HAS_BIT(in_room->flags, ROOM_FLAG_BLOCK)    ? "on" : "off");
-	cat_sprintf(arg1, " %+12s %-6s",   "Curved:", HAS_BIT(in_room->flags, ROOM_FLAG_CURVED)   ? "on" : "off");
-	cat_sprintf(arg1, " %+12s %-6s",      "Fog:", HAS_BIT(in_room->flags, ROOM_FLAG_FOG)      ? "on" : "off");
+	cat_sprintf(arg1, " %12s %-6s",    "Avoid:", HAS_BIT(in_room->flags, ROOM_FLAG_AVOID)    ? "on" : "off");
+	cat_sprintf(arg1, " %12s %-6s",    "Block:", HAS_BIT(in_room->flags, ROOM_FLAG_BLOCK)    ? "on" : "off");
+	cat_sprintf(arg1, " %12s %-6s",   "Curved:", HAS_BIT(in_room->flags, ROOM_FLAG_CURVED)   ? "on" : "off");
+	cat_sprintf(arg1, " %12s %-6s",      "Fog:", HAS_BIT(in_room->flags, ROOM_FLAG_FOG)      ? "on" : "off");
 
 	tintin_puts2(ses, arg1);
 
 	strcpy(arg1, "");
-	cat_sprintf(arg1, " %+12s %-6s",     "Hide:", HAS_BIT(in_room->flags, ROOM_FLAG_HIDE)     ? "on" : "off");
-	cat_sprintf(arg1, " %+12s %-6s",    "Invis:", HAS_BIT(in_room->flags, ROOM_FLAG_INVIS)    ? "on" : "off");
-	cat_sprintf(arg1, " %+12s %-6s",    "Leave:", HAS_BIT(in_room->flags, ROOM_FLAG_LEAVE)    ? "on" : "off");
-	cat_sprintf(arg1, " %+12s %-6s", "NoGlobal:", HAS_BIT(in_room->flags, ROOM_FLAG_NOGLOBAL) ? "on" : "off");
+	cat_sprintf(arg1, " %12s %-6s",     "Hide:", HAS_BIT(in_room->flags, ROOM_FLAG_HIDE)     ? "on" : "off");
+	cat_sprintf(arg1, " %12s %-6s",    "Invis:", HAS_BIT(in_room->flags, ROOM_FLAG_INVIS)    ? "on" : "off");
+	cat_sprintf(arg1, " %12s %-6s",    "Leave:", HAS_BIT(in_room->flags, ROOM_FLAG_LEAVE)    ? "on" : "off");
+	cat_sprintf(arg1, " %12s %-6s", "NoGlobal:", HAS_BIT(in_room->flags, ROOM_FLAG_NOGLOBAL) ? "on" : "off");
 	tintin_puts2(ses, arg1);
 
 	strcpy(arg1, "");
-	cat_sprintf(arg1, " %+12s %-6s",   "Static:", HAS_BIT(in_room->flags, ROOM_FLAG_STATIC)   ? "on" : "off");
-	cat_sprintf(arg1, " %+12s %-6s",     "Void:", HAS_BIT(in_room->flags, ROOM_FLAG_VOID)     ? "on" : "off");
+	cat_sprintf(arg1, " %12s %-6s",   "Static:", HAS_BIT(in_room->flags, ROOM_FLAG_STATIC)   ? "on" : "off");
+	cat_sprintf(arg1, " %12s %-6s",     "Void:", HAS_BIT(in_room->flags, ROOM_FLAG_VOID)     ? "on" : "off");
 	tintin_puts2(ses, arg1);
 
-	tintin_printf2(ses, "");
+	tintin_puts2(ses, "");
 
 	for (exit = in_room->f_exit ; exit ; exit = exit->next)
 	{
-		tintin_printf2(ses, "%+16s %-3s (%3s)   to room: %-5d (%5s)", "Exit:", exit->name, exit->cmd, exit->vnum, ses->map->room_list[exit->vnum]->name);
+		tintin_printf2(ses, "%16s %-3s (%3s)   to room: %-5d (%5s)", "Exit:", exit->name, exit->cmd, exit->vnum, ses->map->room_list[exit->vnum]->name);
 	}
 
-	tintin_printf2(ses, "");
+	tintin_puts2(ses, "");
 
 	for (room = 0 ; room < ses->map->size ; room++)
 	{
@@ -6712,7 +6712,7 @@ DO_MAP(map_info)
 			{
 				if (exit->vnum == ses->map->in_room)
 				{
-					tintin_printf2(ses, "%+16s %-3s (%3s) from room: %-5d (%5s)", "Entrance:", exit->name, exit->cmd, room, ses->map->room_list[room]->name);
+					tintin_printf2(ses, "%16s %-3s (%3s) from room: %-5d (%5s)", "Entrance:", exit->name, exit->cmd, room, ses->map->room_list[room]->name);
 				}
 			}
 		}
@@ -6720,8 +6720,8 @@ DO_MAP(map_info)
 /*
 	for (exit = in_room->f_exit ; exit ; exit = exit->next)
 	{
-		tintin_printf2(ses, "%+14s %-4s %+14s %5d %+14s %5d %+14s %5s", "Exit name:", exit->name, "vnum:", exit->vnum, "flags:", exit->flags, "command:", exit->cmd);
-		tintin_printf2(ses, "%+14s %s", "Exit data:", exit->data);
+		tintin_printf2(ses, "%14s %-4s %14s %5d %14s %5d %14s %5s", "Exit name:", exit->name, "vnum:", exit->vnum, "flags:", exit->flags, "command:", exit->cmd);
+		tintin_printf2(ses, "%14s %s", "Exit data:", exit->data);
 	}
 */
 }

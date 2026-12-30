@@ -508,7 +508,7 @@ DO_COMMAND(do_draw)
 
 			if (HAS_BIT(flags, DRAW_FLAG_BUMP))
 			{
-				tintin_printf2(ses, "");
+				tintin_puts2(ses, "");
 			}
 
 			str_cpy(&arg2, code1);

@@ -1640,16 +1640,16 @@ DO_COMMAND(do_info)
 				{
 					if (ses->mccp2)
 					{
-						tintin_printf2(ses, "#INFO MCCP2: TOTAL IN: %9u TOTAL OUT: %9u COMPRESSION: %3d%% MEMORY: %9u", ses->mccp2->total_in, ses->mccp2->total_out, ses->mccp2->total_out ? 100 - 100 * ses->mccp2->total_in / ses->mccp2->total_out : 0, 32768);
+						tintin_printf2(ses, "#INFO MCCP2: TOTAL IN: %9lu TOTAL OUT: %9lu COMPRESSION: %3lu%% MEMORY: %9d", ses->mccp2->total_in, ses->mccp2->total_out, ses->mccp2->total_out ? 100 - 100 * ses->mccp2->total_in / ses->mccp2->total_out : 0, 32768);
 					}
 					if (ses->mccp3)
 					{
-						tintin_printf2(ses, "#INFO MCCP3: TOTAL IN: %9u TOTAL OUT: %9u COMPRESSION: %3d%% MEMORY: %9u", ses->mccp3->total_in, ses->mccp3->total_out, ses->mccp3->total_in ? 100 - 100 * ses->mccp3->total_out / ses->mccp3->total_in : 0, 262144);
+						tintin_printf2(ses, "#INFO MCCP3: TOTAL IN: %9lu TOTAL OUT: %9lu COMPRESSION: %3lu%% MEMORY: %9d", ses->mccp3->total_in, ses->mccp3->total_out, ses->mccp3->total_in ? 100 - 100 * ses->mccp3->total_out / ses->mccp3->total_in : 0, 262144);
 					}
 #ifdef HAVE_ZSTD_H
 					if (ses->mccp4)
 					{
-						tintin_printf2(ses, "#INFO MCCP4: TOTAL IN: %9u TOTAL OUT: %9u COMPRESSION: %3d%% MEMORY: %9u", ses->mccp4_in, ses->mccp4_out, ses->mccp4_out ? 100 - 100 * ses->mccp4_in / ses->mccp4_out : 0, ZSTD_sizeof_DStream(ses->mccp4));
+						tintin_printf2(ses, "#INFO MCCP4: TOTAL IN: %9u TOTAL OUT: %9u COMPRESSION: %3u%% MEMORY: %9d", ses->mccp4_in, ses->mccp4_out, ses->mccp4_out ? 100 - 100 * ses->mccp4_in / ses->mccp4_out : 0, ZSTD_sizeof_DStream(ses->mccp4));
 					}
 #endif
 				}
@@ -1670,13 +1670,13 @@ DO_COMMAND(do_info)
 						used += gtd->memory->stack[index]->len;
 					}
 
-					tintin_printf2(ses, "#INFO MEMORY: STACK SIZE: %d", quan);
+					tintin_printf2(ses, "#INFO MEMORY: STACK SIZE: %lld", quan);
 
 					tintin_printf2(ses, "#INFO MEMORY: STACK  MAX: %d", gtd->memory->stack_max);
 					tintin_printf2(ses, "#INFO MEMORY: STACK  CAP: %d", gtd->memory->stack_cap);
 					tintin_printf2(ses, "#INFO MEMORY: STACK  LEN: %d", gtd->memory->stack_len);
 
-					tintin_printf2(ses, "");
+					tintin_puts2(ses, "");
 
 					max  = 0;
 					quan = 0;
@@ -1699,13 +1699,13 @@ DO_COMMAND(do_info)
 						}
 					}
 
-					tintin_printf2(ses, "#INFO MEMORY: ALLOC SIZE: %d", quan);
-					tintin_printf2(ses, "#INFO MEMORY: ALLOC USED: %d", used);
+					tintin_printf2(ses, "#INFO MEMORY: ALLOC SIZE: %lld", quan);
+					tintin_printf2(ses, "#INFO MEMORY: ALLOC USED: %lld", used);
 
 					tintin_printf2(ses, "#INFO MEMORY: ALLOC  MAX: %d", gtd->memory->list_max);
 					tintin_printf2(ses, "#INFO MEMORY: ALLOC  LEN: %d", gtd->memory->list_len);
 
-					tintin_printf2(ses, "");
+					tintin_puts2(ses, "");
 
 					quan = 0;
 					used = 0;
@@ -1725,12 +1725,12 @@ DO_COMMAND(do_info)
 						}
 					}
 
-					tintin_printf2(ses, "#INFO MEMORY: FREED SIZE: %d", quan);
+					tintin_printf2(ses, "#INFO MEMORY: FREED SIZE: %lld", quan);
 
 					tintin_printf2(ses, "#INFO MEMORY: FREED  MAX: %d", gtd->memory->free_max);
 					tintin_printf2(ses, "#INFO MEMORY: FREED  LEN: %d", gtd->memory->free_len);
 
-					tintin_printf2(ses, "");
+					tintin_puts2(ses, "");
 
 					quan = 0;
 					used = 0;
@@ -1740,7 +1740,7 @@ DO_COMMAND(do_info)
 						quan += NAME_SIZE;
 					}
 
-					tintin_printf2(ses, "#INFO MEMORY: DEBUG SIZE: %d", quan);
+					tintin_printf2(ses, "#INFO MEMORY: DEBUG SIZE: %lld", quan);
 
 					tintin_printf2(ses, "#INFO MEMORY: DEBUG  MAX: %d", gtd->memory->debug_max);
 					tintin_printf2(ses, "#INFO MEMORY: DEBUG  LEN: %d", gtd->memory->debug_len);
@@ -1791,7 +1791,7 @@ DO_COMMAND(do_info)
 						tintin_printf2(ses, "#INFO SESSION: {NAME}{%s}", ses->name);
 						tintin_printf2(ses, "#INFO SESSION: {ACTIVE}{%d}", gtd->ses == ses);
 						tintin_printf2(ses, "#INFO SESSION: {CLASS}{%s}", ses->group);
-						tintin_printf2(ses, "#INFO SESSION: {CREATED}{%d}", ses->created);
+						tintin_printf2(ses, "#INFO SESSION: {CREATED}{%lld}", (long long) ses->created);
 						tintin_printf2(ses, "#INFO SESSION: {HOST} {%s}", ses->session_host);
 						tintin_printf2(ses, "#INFO SESSION: {IP} {%s}", ses->session_ip);
 						tintin_printf2(ses, "#INFO SESSION: {MTTS} {%d}", get_mtts_val(ses));
@@ -1828,7 +1828,7 @@ DO_COMMAND(do_info)
 							tintin_printf2(ses, "#INFO SESSIONS: {%s}{NAME}{%s}", sesptr->name, sesptr->name);
 							tintin_printf2(ses, "#INFO SESSIONS: {%s}{ACTIVE}{%d}", sesptr->name, gtd->ses == sesptr);
 							tintin_printf2(ses, "#INFO SESSIONS: {%s}{CLASS}{%s}", sesptr->name, sesptr->group);
-							tintin_printf2(ses, "#INFO SESSIONS: {%s}{CREATED}{%d}", sesptr->name, sesptr->created);
+							tintin_printf2(ses, "#INFO SESSIONS: {%s}{CREATED}{%lld}", sesptr->name, (long long) sesptr->created);
 							tintin_printf2(ses, "#INFO SESSIONS: {%s}{HOST} {%s}", sesptr->name, sesptr->session_host);
 							tintin_printf2(ses, "#INFO SESSIONS: {%s}{IP} {%s}", sesptr->name, sesptr->session_ip);
 							tintin_printf2(ses, "#INFO SESSIONS: {%s}{MTTS} {%d}", sesptr->name, get_mtts_val(ses));

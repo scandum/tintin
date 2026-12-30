@@ -1733,7 +1733,7 @@ DO_SCREEN(screen_info)
 	tintin_printf2(ses, "gtd->ses->split->bot_row:     %4d", gtd->ses->split->bot_row);
 	tintin_printf2(ses, "gtd->ses->split->bot_col:     %4d", gtd->ses->split->bot_col);
 
-	tintin_printf2(ses, "");
+	tintin_puts2(ses, "");
 
 	tintin_printf2(ses, "gtd->ses->wrap:           %4d", gtd->ses->wrap);
 	tintin_printf2(ses, "gtd->ses->cur_row:        %4d", gtd->ses->cur_row);
@@ -1745,7 +1745,7 @@ DO_SCREEN(screen_info)
 		tintin_printf2(ses, "gtd->screen->sav_col[%2d]: %4d", lvl, gtd->screen->sav_col[lvl]);
 	}
 
-	tintin_printf2(ses, "");
+	tintin_puts2(ses, "");
 
 	tintin_printf2(ses, "gtd->screen->rows:        %4d", gtd->screen->rows);
 	tintin_printf2(ses, "gtd->screen->cols:        %4d", gtd->screen->cols);
@@ -1756,7 +1756,7 @@ DO_SCREEN(screen_info)
 	tintin_printf2(ses, "gtd->screen->char_height: %4d", gtd->screen->char_height);
 	tintin_printf2(ses, "gtd->screen->char_width:  %4d", gtd->screen->char_width);
 
-	tintin_printf2(ses, "");
+	tintin_puts2(ses, "");
 
 	tintin_printf2(ses, "gtd->screen->top_row:     %4d", gtd->screen->top_row);
 	tintin_printf2(ses, "gtd->screen->bot_row:     %4d", gtd->screen->bot_row);
@@ -1764,14 +1764,14 @@ DO_SCREEN(screen_info)
 	tintin_printf2(ses, "gtd->screen->cur_col:     %4d", gtd->screen->cur_col);
 	tintin_printf2(ses, "gtd->screen->max_row:     %4d", gtd->screen->max_row);
 
-	tintin_printf2(ses, "");
+	tintin_puts2(ses, "");
 
 	tintin_printf2(ses, "gtd->screen->desk_rows:   %4d", gtd->screen->desk_rows);
 	tintin_printf2(ses, "gtd->screen->desk_cols:   %4d", gtd->screen->desk_cols);
 	tintin_printf2(ses, "gtd->screen->desk_height: %4d", gtd->screen->desk_height);
 	tintin_printf2(ses, "gtd->screen->desk_width:  %4d", gtd->screen->desk_width);
 
-	tintin_printf2(ses, "");
+	tintin_puts2(ses, "");
 
 	tintin_printf2(ses, "gtd->screen->minimized:   %4d", gtd->screen->minimized);
 
@@ -1850,8 +1850,11 @@ void init_screen(int rows, int cols, int height, int width)
 
 	push_call("init_screen(%d,%d)",rows,cols);
 
-	gtd->screen->rows        = UMAX(1, rows);
-	gtd->screen->cols        = UMAX(1, cols);
+	rows = UMAX(1, rows);
+	cols = UMAX(1, cols);
+
+	gtd->screen->rows        = rows;
+	gtd->screen->cols        = cols;
 	gtd->screen->height      = UMAX(1, height);
 	gtd->screen->width       = UMAX(1, width);
 	gtd->screen->char_height = UMAX(1, gtd->screen->height / gtd->screen->rows);
@@ -2261,7 +2264,11 @@ void add_line_screen(struct session *ses, char *str, int row)
 
 		if (cnt < 0 || cnt >= gtd->ses->split->bot_row)
 		{
-			tintin_printf2(gtd->ses, "add_line_screen debug: cnt = %d", cnt);
+//			tintin_printf2 recurses
+//			tintin_printf2(gtd->ses, "add_line_screen debug: cnt = %d", cnt);
+
+			pop_call();
+			return;
 		}
 
 		tmp = gtd->screen->line[cnt]->str;

@@ -2813,9 +2813,9 @@ extern void telnet_printf(struct session *ses, int length, char *format, ...);
 extern void print_lines(struct session *ses, int flags, char *color, char *format, ...);
 extern void show_lines(struct session *ses, char *color, char *str);
 
-extern void tintin_printf(struct session *ses, char *format, ...);
-extern void tintin_printf2(struct session *ses, char *format, ...);
-extern void tintin_printf3(struct session *ses, char *format, ...);
+extern void tintin_printf(struct session *ses, char *format, ...) __attribute__((format(printf, 2, 3)));
+extern void tintin_printf2(struct session *ses, char *format, ...) __attribute__((format(printf, 2, 3)));
+extern void tintin_printf3(struct session *ses, char *format, ...) __attribute__((format(printf, 2, 3)));
 
 extern void tintin_puts(struct session *ses, char *string);
 extern void tintin_puts2(struct session *ses, char *string);
@@ -2992,7 +2992,7 @@ extern char *get_charset(struct session *ses);
 
 extern void print_line(struct session *ses, char **str, int isaprompt);
 extern void puts_stdout(int row, int col, char *str, int prompt);
-extern void print_stdout(int row, int col, char *format, ...);
+extern void print_stdout(int row, int col, char *format, ...) __attribute__((format(printf, 3, 4)));
 extern  int word_wrap(struct session *ses, char *textin, char *textout, int display, int *height, int *width);
 extern  int word_wrap_split(struct session *ses, char *textin, char *textout, int wrap, int start, int end, int flags, int *height, int *width);
 

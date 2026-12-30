@@ -1176,7 +1176,7 @@ DO_BUFFER(buffer_info)
 		tintin_printf2(ses, "#BUFFER INFO: WIDTH  = %d", ses->scroll->width);
 		tintin_printf2(ses, "#BUFFER INFO: WRAP   = %d", ses->scroll->wrap);
 
-		tintin_printf2(ses, "");
+		tintin_puts2(ses, "");
 
 		memory = 0;
 

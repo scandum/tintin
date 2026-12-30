@@ -696,7 +696,7 @@ void init_tintin(int greeting)
 
 			tintin_printf2(gts, "You're using TinTin Plus Plus version %s written by Peter Unold, Bill Reis, and Igor van den Hoven.", CLIENT_VERSION);
 
-			tintin_printf2(gts, "");
+			tintin_puts2(gts, "");
 
 			tintin_printf2(gts, "For help and requests visit the Discord channel at https://discord.gg/gv7a37n");
 		}
@@ -712,7 +712,7 @@ void init_tintin(int greeting)
 			{
 				tintin_printf2(gts, "\e[0;37mT I N T I N + +   %s", CLIENT_VERSION);
 
-				tintin_printf2(gts, "");
+				tintin_puts2(gts, "");
 
 //				tintin_printf2(gts, "\e[0;36mT\e[0;37mhe K\e[0;36mi\e[0;37mcki\e[0;36mn\e[0;37m \e[0;36mT\e[0;37mickin D\e[0;36mi\e[0;37mkuMUD Clie\e[0;36mn\e[0;37mt");
 
@@ -903,7 +903,7 @@ void syserr_fatal(int signal, char *msg)
 	dump_stack();
 
 	print_stdout(0, 0, "%*s", (unsigned char) gtd->screen->cols, "");
-	print_stdout(0, 0, "\n\e[1;31mFATAL ERROR \e[1;32m%s %s\e[0m\n", (unsigned char) gtd->screen->cols, "", msg, errstr);
+	print_stdout(0, 0, "\n\e[1;31mFATAL ERROR \e[1;32m%s %s\e[0m\n", msg, errstr);
 
 	reset_daemon();
 
