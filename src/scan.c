@@ -458,7 +458,7 @@ DO_SCAN(scan_forward)
 
 DO_SCAN(scan_json)
 {
-	char *src, *pto, mod[STRING_SIZE];
+	char *src, *pto, *mod;
 	int i, size, state[100], nest, type;
 
 	arg = sub_arg_in_braces(ses, arg, arg2, GET_ONE, SUB_VAR|SUB_FUN);
@@ -469,8 +469,6 @@ DO_SCAN(scan_json)
 
 		return ses;
 	}
-
-	mod[0] = state[0] = nest = type = 0;
 
 	fseek(fp, 0, SEEK_END);
 	size = ftell(fp);
@@ -486,6 +484,10 @@ DO_SCAN(scan_json)
 
 		return ses;
 	}
+
+	mod = malloc(size * 4 + 1);
+
+	mod[0] = state[0] = nest = type = 0;
 
 	src[size] = 0;
 
@@ -665,11 +667,12 @@ DO_SCAN(scan_json)
 	}
 	*pto = 0;
 
-	free(src);
-
 	show_message(ses, LIST_COMMAND, "#SCAN JSON: FILE {%s} SCANNED AND SAVED TO VARIABLE {%s}.", arg1, arg2);
 
-	add_nest_node_ses(ses, arg2, mod);
+	add_nest_node_ses(ses, arg2, "%s", mod);
+
+	free(src);
+	free(mod);
 
 	return ses;
 }
