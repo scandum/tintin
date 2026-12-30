@@ -762,6 +762,46 @@ char *strip_vt102_strstr(char *str, char *buf, int *len)
 	return NULL;
 }
 
+char *skim_vt102_strstr(char *str, char *buf, int *len)
+{
+	char *pti, *ptm, *pts;
+	int skip;
+
+	pts = str;
+
+	while (*pts)
+	{
+		pti = pts;
+		ptm = buf;
+
+		while (*pti)
+		{
+			if (*pti++ != *ptm++)
+			{
+				break;
+			}
+
+			if (*ptm == 0)
+			{
+				if (len)
+				{
+					*len = pti - pts;
+				}
+				return pts;
+			}
+		}
+		if (((unsigned char) *pts < 32 || *pts == 127) && (skip = skip_vt102_codes(pts)))
+		{
+			pts += skip;
+		}
+		else
+		{
+			pts++;
+		}
+	}
+	return NULL;
+}
+
 // mix old and str, then copy compressed color string to buf which can point to old.
 
 void get_color_codes(char *old, char *str, char *buf, int flags)

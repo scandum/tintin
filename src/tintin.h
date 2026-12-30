@@ -3199,6 +3199,7 @@ extern void get_color_codes(char *old, char *str, char *buf, int flags);
 extern int strip_vt102_strlen(struct session *ses, char *str);
 extern int strip_color_strlen(struct session *ses, char *str);
 extern char *strip_vt102_strstr(char *str, char *buf, int *len);
+extern char *skim_vt102_strstr(char *str, char *buf, int *len);
 extern int interpret_vt102_codes(struct session *ses, char *str, int real);
 extern int catch_vt102_codes(struct session *ses, unsigned char *str, int cplen);
 

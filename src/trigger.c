@@ -747,9 +747,15 @@ void check_all_highlights(struct session *ses, struct ttre_data *ttre, char *ori
 
 				if (*node->arg1 == '~')
 				{
-					ptm = strstr(pto, match);
+//					ptm = strstr(pto, match);
+//					len = strlen(match);
 
-					len = strlen(match);
+					ptm = skim_vt102_strstr(pto, match, &len);
+
+					if (ptm == NULL)
+					{
+						break;
+					}
 				}
 				else
 				{
