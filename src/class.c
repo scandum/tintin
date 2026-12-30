@@ -252,27 +252,30 @@ DO_CLASS(class_close)
 	{
 		show_message(ses, LIST_CLASS, "#CLASS {%s} HAS BEEN CLOSED.", node->arg1);
 
-		update_node_list(ses->list[LIST_CLASS], node->arg1, "", "0", node->arg4);
+		str_cpy(&node->arg3, "0");
+
+//		update_node_list(ses->list[LIST_CLASS], node->arg1, "", "0", node->arg4);
 
 		if (!strcmp(ses->group, node->arg1))
 		{
 			check_all_events(ses, EVENT_FLAG_CLASS, 0, 1, "CLASS DEACTIVATED", ses->group);
 			check_all_events(ses, EVENT_FLAG_CLASS, 1, 1, "CLASS DEACTIVATED %s", ses->group, ses->group);
 
-			node = ses->list[LIST_CLASS]->list[0];
+			RESTRING(ses->group, "");
 
-			if (atoi(node->arg3))
+			if (ses->list[LIST_CLASS]->used)
 			{
-				RESTRING(ses->group, node->arg1);
+				node = ses->list[LIST_CLASS]->list[0];
 
-				show_message(ses, LIST_CLASS, "#CLASS {%s} HAS BEEN ACTIVATED.", node->arg1);
+				if (atoi(node->arg3))
+				{
+					RESTRING(ses->group, node->arg1);
 
-				check_all_events(ses, EVENT_FLAG_CLASS, 0, 1, "CLASS ACTIVATED", node->arg1);
-				check_all_events(ses, EVENT_FLAG_CLASS, 1, 1, "CLASS ACTIVATED %s", node->arg1, node->arg1);
-			}
-			else
-			{
-				RESTRING(ses->group, "");
+					show_message(ses, LIST_CLASS, "#CLASS {%s} HAS BEEN ACTIVATED.", node->arg1);
+
+					check_all_events(ses, EVENT_FLAG_CLASS, 0, 1, "CLASS ACTIVATED", node->arg1);
+					check_all_events(ses, EVENT_FLAG_CLASS, 1, 1, "CLASS ACTIVATED %s", node->arg1, node->arg1);
+				}
 			}
 		}
 	}
