@@ -969,9 +969,9 @@ DO_ARRAY(array_tabulate)
 {
 	int index;
 
-	if (list->root == NULL)
+	if (list->root == NULL || list->root->used == 0)
 	{
-		show_error(ses, LIST_VARIABLE, "#LIST {%s} TABULATE: VARIABLE IS NOT A TABLE.", var);
+		show_error(ses, LIST_VARIABLE, "#LIST {%s} TABULATE: VARIABLE IS NOT A LIST.", var);
 
 		return ses;
 	}
@@ -989,8 +989,7 @@ DO_ARRAY(array_tabulate)
 
 		return ses;
 	}
-
-	if (list->root->used)
+	else
 	{
 		array_indexate(ses, list, arg, var, arg1, arg2);
 

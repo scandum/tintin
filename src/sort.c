@@ -181,11 +181,11 @@ int cmp_num(const void * a, const void * b)
 	}
 	if (isnum_a)
 	{
-		return -1;
+		return 1;
 	}
 	if (isnum_b)
 	{
-		return 1;
+		return -1;
 	}
 	return strcmp(str_a, str_b);
 }
