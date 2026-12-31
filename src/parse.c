@@ -1158,7 +1158,7 @@ char *get_char(struct session *ses, char *string, char *result)
 
 	if (HAS_BIT(ses->charset, CHARSET_FLAG_EUC) && is_euc_head(ses, pti))
 	{
-		pti += sprintf(result, "%c%c", pti[0], pti[1]);
+		pti += snprintf(result, 6, "%.*s", get_euc_size(ses, pti), pti);
 	}
 	else if (HAS_BIT(ses->charset, CHARSET_FLAG_UTF8) && is_utf8_head(pti))
 	{

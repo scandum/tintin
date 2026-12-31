@@ -1068,8 +1068,16 @@ int substitute(struct session *ses, char *string, char *result, int flags)
 	{
 		if (HAS_BIT(ses->charset, CHARSET_FLAG_EUC) && is_euc_head(ses, pti))
 		{
-			*pto++ = *pti++;
-			*pto++ = *pti++;
+			switch (get_euc_size(ses, pti))
+			{
+				case 4:
+					*pto++ = *pti++;
+					*pto++ = *pti++;
+				case 2:
+					*pto++ = *pti++;
+				case 1:
+					*pto++ = *pti++;
+			}
 			continue;
 		}
 /*

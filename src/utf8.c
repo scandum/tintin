@@ -1068,11 +1068,7 @@ int is_euc_head(struct session *ses, char *str)
 {
 	unsigned char *ptu = (unsigned char *) str;
 
-	if (ptu[0] > 128 && ptu[0] < 255 && ptu[1] >= 48)
-	{
-		return 1;
-	}
-	return 0;
+	return ptu[0] > 128 && ptu[0] < 255 && ptu[1];
 }
 
 int get_euc_size(struct session *ses, char *str)
@@ -1109,7 +1105,7 @@ int get_euc_size(struct session *ses, char *str)
 			{
 				return 1;
 			}
-			if (ptu[2] > 128 && ptu[2] < 255 && ptu[3] >= 48 && ptu[3] < 64)
+			if (ptu[2] > 128 && ptu[2] < 255 && ptu[3] >= 48 && ptu[3] < 64 && ptu[4])
 			{
 				return 4;
 			}
