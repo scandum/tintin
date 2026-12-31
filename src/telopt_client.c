@@ -98,7 +98,7 @@ void client_telopt_debug(struct session *ses, char *format, ...)
 	if (HAS_BIT(ses->telopts, TELOPT_FLAG_DEBUG))
 	{
 		va_start(args, format);
-		vsprintf(buf, format, args);
+		vsnprintf(buf, BUFFER_SIZE, format, args);
 		va_end(args);
 
 		tintin_puts(ses, buf);
@@ -1416,7 +1416,7 @@ int client_recv_sb_charset(struct session *ses, int cplen, unsigned char *src)
 		i = 4;
 	}
 
-	while (i < cplen && src[i] != SE && i < BUFFER_SIZE / 8)
+	while (i < cplen && src[i] != SE && i < BUFFER_SIZE / 16)
 	{
 		pto = buf;
 
@@ -1719,7 +1719,7 @@ int client_recv_sb_zmp(struct session *ses, int cplen, unsigned char *src)
 
 	i = 3;
 
-	while (i < cplen && src[i] != SE && i < BUFFER_SIZE / 8)
+	while (i < cplen && src[i] != SE && i < BUFFER_SIZE / 16)
 	{
 		switch (src[i])
 		{

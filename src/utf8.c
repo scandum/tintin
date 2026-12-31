@@ -1297,7 +1297,7 @@ int big5_to_utf8(char *input, char *output)
 			}
 			else
 			{
-				tintin_printf(gtd->ses, "<118>big5_to_utf8: did not find big5 index '0x%02x%02x'", pti[0], pti[1]);
+//				tintin_printf(gtd->ses, "<118>big5_to_utf8: did not find big5 index '0x%02x%02x'", pti[0], pti[1]);
 				*pto++ = '?';
 				*pto++ = '?';
 				pti += 2;

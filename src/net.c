@@ -518,7 +518,7 @@ void readmud(struct session *ses)
 				}
 			}
 
-			if (str_len(ses->more_output) + strlen(line) < (HAS_BIT(ses->charset, CHARSET_FLAG_ALL_TOUTF8) ? BUFFER_SIZE / 8 : BUFFER_SIZE / 2))
+			if (next_line == NULL && str_len(ses->more_output) + strlen(line) < (HAS_BIT(ses->charset, CHARSET_FLAG_ALL_TOUTF8) ? BUFFER_SIZE / 8 : BUFFER_SIZE / 2))
 			{
 				if (!HAS_BIT(ses->telopts, TELOPT_FLAG_PROMPT))
 				{
