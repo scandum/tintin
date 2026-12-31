@@ -289,6 +289,8 @@ int client_translate_telopts(struct session *ses, unsigned char *src, int cplen)
 	cpsrc = ses->read_buf;
 	cplen = ses->read_len + cplen;
 
+	ses->read_len = 0;
+
 	if (gtd->mud_output_len + cplen >= gtd->mud_output_max)
 	{
 		gtd->mud_output_max = gtd->mud_output_len + cplen + 1000;
