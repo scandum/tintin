@@ -1068,7 +1068,7 @@ int is_euc_head(struct session *ses, char *str)
 {
 	unsigned char *ptu = (unsigned char *) str;
 
-	if (ptu[0] > 128 && ptu[0] < 255)
+	if (ptu[0] > 128 && ptu[0] < 255 && ptu[1] >= 48)
 	{
 		return 1;
 	}
@@ -1118,7 +1118,7 @@ int get_euc_size(struct session *ses, char *str)
 		return 1;
 	}
 
-	tintin_printf2(ses, "debug: unknown charset");
+	tintin_printf2(ses, "get_euc_size: unknown charset");
 	return 1;
 }
 
