@@ -887,6 +887,86 @@ void view_nest_node(struct listnode *node, char **str_result, int nest, int init
 	}
 }
 
+char *escape_json(char *input)
+{
+	static char output[BUFFER_SIZE];
+	char *pti = input;
+	char *pto = output;
+
+	while (*pti && pto - output < BUFFER_SIZE - 7)
+	{
+		switch (*pti)
+		{
+			case '\b': *pto++ = '\\'; *pto++ = 'b';  break;
+			case '\f': *pto++ = '\\'; *pto++ = 'f';  break;
+			case '\n': *pto++ = '\\'; *pto++ = 'n';  break;
+			case '\r': *pto++ = '\\'; *pto++ = 'r';  break;
+			case '\t': *pto++ = '\\'; *pto++ = 't';  break;
+
+			case '"':  *pto++ = '\\'; *pto++ = '"';	 break;
+
+			case '\\':
+				switch (pti[1])
+				{
+					case '"':
+						*pto++ = '\\';
+						*pto++ = '"';
+						break;
+
+					case ';':
+						*pto++ = ';';
+						break;
+
+					case 'x':
+						if (pti[2] == '7')
+						{
+							if (pti[3] == 'B')
+							{
+								*pto++ = '{';
+								pti += 2;
+							}
+							else if (pti[3] == 'D')
+							{
+								*pto++ = '}';
+								pti += 2;
+							}
+							else
+							{
+								*pto++ = pti[0];
+								*pto++ = pti[1];
+							}
+						}
+						break;
+
+					default:
+						*pto++ = pti[0];
+						*pto++ = pti[1];
+						break;
+				}
+				if (pti[1])
+				{
+					pti++;
+				}
+				break;
+
+			default:
+				if (*pti < 32 && *pti > 0)
+				{
+					pto += sprintf(pto, "\\u%04x", *pti);
+				}
+				else
+				{
+					*pto++ = *pti;
+				}
+				break;
+		}
+		pti++;
+	}
+	*pto = 0;
+
+	return output;
+}
+
 void view_nest_node_json(struct listnode *node, char **str_result, int nest, int initialize)
 {
 	if (initialize == TRUE)
@@ -896,7 +976,7 @@ void view_nest_node_json(struct listnode *node, char **str_result, int nest, int
 
 	if (node->root == NULL)
 	{
-		str_cat_printf(str_result, "\"%s\"", node->arg2);
+		str_cat_printf(str_result, "\"%s\"", escape_json(node->arg2));
 	}
 	else
 	{
@@ -920,7 +1000,7 @@ void view_nest_node_json(struct listnode *node, char **str_result, int nest, int
 			{
 				str_cat_printf(str_result, ",\n");
 			}
-			str_cat_printf(str_result, "%s\"%s\" : ", indent(nest), root->list[i]->arg1);
+			str_cat_printf(str_result, "%s\"%s\" : ", indent(nest), escape_json(root->list[i]->arg1));
 
 			view_nest_node_json(root->list[i], str_result, nest, FALSE);
 		}
