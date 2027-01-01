@@ -551,7 +551,7 @@ void chat_printf(char *format, ...)
 	tmp = str_alloc_stack(0);
 
 	va_start(args, format);
-	vsnprintf(buf, BUFFER_SIZE / 4, format, args);
+	vsnprintf(buf, BUFFER_SIZE / 8, format, args);
 	va_end(args);
 
 	str_fix(buf);
@@ -599,7 +599,7 @@ int process_chat_input(struct chat_data *buddy)
 
 	buf = str_alloc_stack(0);
 
-	size = read(buddy->fd, buf, BUFFER_SIZE / 3);
+	size = read(buddy->fd, buf, BUFFER_SIZE / 8);
 
 	if (size <= 0)
 	{
