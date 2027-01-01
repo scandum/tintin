@@ -1986,15 +1986,15 @@ DO_DRAW(draw_rain)
 		if (node->root->used <= col)
 		{
 			set_nest_node(node->root, ntos(col), "");
-
-			if (node->root->used <= col)
-			{
-				show_error(ses, LIST_COMMAND, "#ERROR: #DRAW RAIN: THE VARIABLE ALREADY HOLDS ANOTHER TABLE.");
-
-				return;
-			}
 		}
 
+		if (node->root->used <= col)
+		{
+			show_error(ses, LIST_COMMAND, "#ERROR: #DRAW RAIN: FAILED TO RESIZE VARIABLE {%s}.", node->arg1);
+
+			return;
+		}
+			
 		if (node->root->list[col]->val16[0] == 0)
 		{
 			if (generate_rand(ses) % 10000 / (long double) 100 < density)
