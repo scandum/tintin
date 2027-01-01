@@ -1986,6 +1986,13 @@ DO_DRAW(draw_rain)
 		if (node->root->used <= col)
 		{
 			set_nest_node(node->root, ntos(col), "");
+
+			if (node->root->used <= col)
+			{
+				show_error(ses, LIST_COMMAND, "#ERROR: #DRAW RAIN: THE VARIABLE ALREADY HOLDS ANOTHER TABLE.");
+
+				return;
+			}
 		}
 
 		if (node->root->list[col]->val16[0] == 0)
