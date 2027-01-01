@@ -271,7 +271,7 @@ DO_ARRAY(array_collapse)
 
 DO_ARRAY(array_copy)
 {
-	struct listnode *from;
+	struct listnode *from, *copy;
 
 	arg = sub_arg_in_braces(ses, arg, arg1, GET_ALL, SUB_VAR|SUB_FUN);
 
@@ -294,6 +294,10 @@ DO_ARRAY(array_copy)
 		return ses;
 	}
 
+	copy = create_node("", "", "", "");
+
+	copy_nest_node(ses->list[LIST_VARIABLE], copy, from);
+
 	str_cpy(&list->arg2, from->arg2);
 	str_cpy(&list->arg3, from->arg3);
 	str_cpy(&list->arg4, from->arg4);
@@ -305,7 +309,9 @@ DO_ARRAY(array_copy)
 		list->root = NULL;
 	}
 
-	copy_nest_node(ses->list[LIST_VARIABLE], list, from);
+	copy_nest_node(ses->list[LIST_VARIABLE], list, copy);
+
+	delete_node(ses, LIST_VARIABLE, copy);
 
 	return ses;
 }
